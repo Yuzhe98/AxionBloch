@@ -27,6 +27,8 @@ Please keep PRs focused on a single issue or feature.
 
 ## Code formatting and style
 
+See the [repository rules](AGENTS.md) for Python import conventions.
+
 We use pre-commit to enforce formatting:
 
 - Python: Black, Ruff
