@@ -47,6 +47,7 @@ class MilkyWayAxionHalo:
     FWHM_freq: Quantity[unit.Hz]
     tau_a_est: Quantity[unit.s]
     tau_a: Quantity[unit.s]
+    tau_a_estFromFWHM: Quantity[unit.s] | None = None
 
     # ----------- ----------- ----------- #
     def __init__(
@@ -139,6 +140,7 @@ class MilkyWayAxionHalo:
         self.tau_a_est = 1.0 / (np.pi * self.FWHM * self.nu_a_eff)
         self.tau_a_est = self.tau_a_est
         self.tau_a = 1.0 / (np.pi * self.FWHM * self.nu_a)
+        self.tau_a_estFromFWHM = None
         self.kinematicsOverTimeResult = None
         self._kinematicsOverTime_cache_key = None
         self.lineshapeAtStationAndTimeResult = None
@@ -804,7 +806,7 @@ class MilkyWayAxionHalo:
         else:
             frequency_span = frequency_span.to(self.nu_a.unit)
 
-        return (
+        return Quantity(
             self.nu_a
             + np.linspace(
                 0.0,
@@ -841,8 +843,8 @@ class MilkyWayAxionHalo:
         Returns
         -------
         dict
-            Contains ``FWHM_freq``, ``FWHM``, ``FWHM_a``, ``tau_a``, peak and
-            half-maximum diagnostics.
+            Contains ``FWHM_freq``, ``FWHM``, ``FWHM_a``, ``tau_a``,
+            ``tau_a_estFromFWHM``, peak and half-maximum diagnostics.
         """
 
         freq = frequencies
@@ -915,6 +917,7 @@ class MilkyWayAxionHalo:
             "FWHM": FWHM_a,
             "FWHM_a": FWHM_a,
             "tau_a": tau_a,
+            "tau_a_estFromFWHM": tau_a,
             "lower_half_max_frequency": (lower_frequency * unit.Hz).to(
                 frequencies.unit
             ),
@@ -970,14 +973,15 @@ class MilkyWayAxionHalo:
         galcen_frame : astropy.coordinates.Galactocentric, optional
             Custom Galactocentric frame.
         update : bool
-            If ``True``, update ``v_lab``, ``windAngle`` and ``nu_a_eff`` on
-            this object.
+            If ``True``, update the kinematics, linewidth, ``tau_a``, and
+            ``tau_a_estFromFWHM`` on this object.
 
         Returns
         -------
         dict
             Kinematics plus ``frequencies``, normalized ``lineshape``,
-            ``power_coefficient`` and ``power_spectrum``.
+            ``power_coefficient``, ``power_spectrum``, and the FWHM-based
+            coherence-time estimate ``tau_a_estFromFWHM``.
         """
 
         if meas_time is None:
@@ -1036,6 +1040,7 @@ class MilkyWayAxionHalo:
             self.FWHM_frequency = fwhm["FWHM_freq"]
             self.FWHM_freq = fwhm["FWHM_freq"]
             self.tau_a = fwhm["tau_a"]
+            self.tau_a_estFromFWHM = fwhm["tau_a_estFromFWHM"]
 
         result = {
             **kinematics,
@@ -1085,6 +1090,7 @@ class MilkyWayAxionHalo:
         - ``FWHM_a``: alias for ``FWHM``,
         - ``tau_a = 1 / (pi * FWHM_a * nu_a)`` using ``FWHM_a`` as a
           dimensionless fraction.
+        - ``tau_a_estFromFWHM``: the same linewidth-based estimate.
         """
 
         if frequencies is None:
@@ -1143,6 +1149,7 @@ class MilkyWayAxionHalo:
                 )
             }
             measured_spectrum = "lineshape"
+            fwhm["tau_a_estFromFWHM"] = fwhm["tau_a"]
         elif spectrum_key in {"power", "power_spectrum", "powerspectrum"}:
             sampled_spectrum = result["power_spectrum"]
             measured_spectrum = "power_spectrum"
@@ -1163,6 +1170,7 @@ class MilkyWayAxionHalo:
             self.FWHM_freq = fwhm["FWHM_freq"]
             self.FWHM_a = fwhm["FWHM_a"]
             self.tau_a = fwhm["tau_a"]
+            self.tau_a_estFromFWHM = fwhm["tau_a_estFromFWHM"]
 
         return {
             **result,

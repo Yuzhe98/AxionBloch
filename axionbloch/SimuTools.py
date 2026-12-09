@@ -842,6 +842,7 @@ class Simulations:
         est_runtime = 0.0
         est_setFields_s = 0.0
         est_trjry_s = 0.0
+        self.pool.clear()
         # initialization
         for params in self.all_params:
             #
@@ -954,8 +955,9 @@ class Simulations:
                 exit()
 
         # run simulations
-        for i, params in enumerate(self.all_params):
-            simu: Simulation = self.pool[i].simu
+        for entry in self.pool:
+            simu = entry.simu
+            params = entry.params
             # set fields
             tic = time.perf_counter()
             simu.excField.setAxionFields(
@@ -1036,20 +1038,20 @@ class Simulations:
             )
 
     def saveToH5(self, dir: str = None, verbose: bool = False):
-        """ """
+        """Export each pool entry to an indexed HDF5 file in the given directory."""
         msgPrefix = f"[{self.__class__.__name__}.{self.saveToH5.__name__}]"
-        if dir[-1] != "\\":
-            dir += "\\"
+
+        if dir is None:
+            raise ValueError("dir must not be None")
+        os.makedirs(dir, exist_ok=True)
         ymd_hms = getDateAndTime()
 
-        for time_str, pool_item in self.pool.items():
-            data_file_name = dir + ymd_hms
-            data_file_name += "-simulation"
-            for key, pq in pool_item["params"]["key_info"].items():
-                data_file_name += "-"
-                data_file_name += key
-                data_file_name += f"={pq.value:g}" + pq.unit
-            pool_item.simu.saveToH5(path=data_file_name)
+        for index, entry in enumerate(self.pool):
+            filename = f"{ymd_hms}-simulation-{index}"
+            for key, value in (entry.params.get("key_info") or {}).items():
+                label = f"{key}={value:g}".replace("/", "_").replace("\\", "_")
+                filename += f"-{label}"
+            entry.simu.saveToH5(path=os.path.join(dir, filename + ".h5"), verbose=verbose)
 
     def loadFromH5(self, paths: list[str] = None, verbose: bool = False):
         """
@@ -1139,29 +1141,24 @@ class Simulations:
         return obj
 
     def sortByAttrs(self, *attrs, reverse: bool = False, verbose=False):
-        msgPrefix = f"[{self.__class__.__name__}.{self.sortByAttrs.__name__}]"
         if not attrs:
             raise ValueError("At least one attribute must be specified")
 
         # check if attrs are valid
         for attr in attrs:
-            for simu in self.pool.values():
-                if not hasattr(simu, attr):
+            for entry in self.pool:
+                if not hasattr(entry.simu, attr):
                     raise AttributeError(f"Simulation has no attribute '{attr}'")
-        # sort the map
-        self.pool = dict(
-            sorted(
-                self.pool.items(),
-                key=lambda item: tuple(getattr(item[1], attr) for attr in attrs),
-                reverse=reverse,
-            )
+        self.pool.sort(
+            key=lambda entry: tuple(getattr(entry.simu, attr) for attr in attrs),
+            reverse=reverse,
         )
 
         if verbose:
-            for name, simu in self.pool.items():
+            for entry in self.pool:
                 print("")
-                print(simu.axion.nu_a)
-                print(simu.magnet.FWHM)
+                print(entry.simu.axion.nu_a)
+                print(entry.simu.magnet.FWHM)
 
 
 class Simulation(PhysicalObject):
