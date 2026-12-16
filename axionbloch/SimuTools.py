@@ -36,7 +36,7 @@ from axionbloch.dependency import *
 from axionbloch.FineGrainedAxionStream import FineGrainedAxionStream
 from axionbloch.MilkyWayAxionHalo import MilkyWayAxionHalo
 from axionbloch.Sample import Sample
-from axionbloch.SimuTypes import SimuEntry, SimuParams
+from axionbloch.SimuTypes import AxionSimulationModel, SimuEntry, SimuParams
 from axionbloch.Station import Station
 from axionbloch.utils import PhysicalObject, check, getDateAndTime, save_phys_quantity, _getLocationPrefix
 
@@ -713,6 +713,134 @@ class MagField(PhysicalObject):
 
         setByInvFFT()
 
+    def setEarthBoundAxionFields(
+        self, axion, sample, station, start_time, state_masses, m_populations,
+        timeStep, timeLen, RCF_freq, numFields, rand_seed=None,
+        phase_mode="random", phases=None, include_lorentz_boost=True,
+        gradient_update_interval=None, sample_axes=None,
+    ):
+        """Generate rotating-frame fields for a mixture of bound eigenstates.
+
+        Masses are Quantities keyed by state label. Each m population mapping
+        gives fractions summing to one; omitted states have equal m fractions.
+        Sample axes are right-handed Cartesian unit vectors in the local
+        (radial, theta, phi) basis, ordered x, y, z. The default has z radial.
+        Gradient phasors are frozen at start_time unless a positive update
+        interval is supplied, in which case they are linearly interpolated.
+        """
+        if not isinstance(numFields, (int, np.integer)) or numFields < 1:
+            raise ValueError("numFields must be a positive integer")
+        if phase_mode not in ("random", "zero", "custom"):
+            raise ValueError("phase_mode must be random, zero, or custom")
+        if not state_masses:
+            raise ValueError("state_masses must contain occupied states")
+        m_populations = {} if m_populations is None else m_populations
+        if set(m_populations) - set(state_masses):
+            raise ValueError("m_populations contains a state absent from state_masses")
+        modes = []
+        masses = []
+        for name, mass in state_masses.items():
+            if name not in axion.states:
+                raise ValueError(f"State {name!r} is not solved")
+            mass_value = mass.to_value(unit.kg)
+            if not np.isscalar(mass_value) or not np.isfinite(mass_value) or mass_value < 0:
+                raise ValueError("State masses must be finite nonnegative scalars")
+            l = axion.states[name]["l"]
+            allowed = list(range(-l, l + 1))
+            fractions = m_populations.get(name, {m: 1 / len(allowed) for m in allowed})
+            if set(fractions) - set(allowed):
+                raise ValueError(f"Invalid magnetic quantum number for {name}")
+            values = np.asarray(list(fractions.values()), dtype=float)
+            if not np.all(np.isfinite(values)) or np.any(values < 0) or not np.isclose(values.sum(), 1):
+                raise ValueError(f"Substate fractions for {name} must be nonnegative and sum to one")
+            for m, fraction in fractions.items():
+                if mass_value * fraction > 0:
+                    modes.append((name, m))
+                    masses.append(mass_value * fraction)
+        total_mass = sum(masses)
+        if total_mass <= 0:
+            raise ValueError("Total state mass must be positive")
+
+        if sample_axes is None:
+            sample_axes = [[0, 1, 0], [0, 0, 1], [1, 0, 0]]
+        sample_axes = np.asarray(sample_axes, dtype=float)
+        if (sample_axes.shape != (3, 3) or
+                not np.allclose(sample_axes @ sample_axes.T, np.eye(3)) or
+                not np.isclose(np.linalg.det(sample_axes), 1)):
+            raise ValueError("sample_axes must be a right-handed orthonormal 3 by 3 matrix")
+        if not isinstance(start_time, Time) or not start_time.isscalar:
+            raise ValueError("start_time must be a scalar astropy Time")
+        dt = timeStep.to_value(unit.s)
+        if not np.isfinite(dt) or dt <= 0 or timeLen < 2:
+            raise ValueError("timeStep and timeLen must define a positive time grid")
+        time_s = np.arange(timeLen - 1) * dt
+        if gradient_update_interval is None:
+            gradient_times_s = np.array([0.0])
+        else:
+            interval_s = gradient_update_interval.to_value(unit.s)
+            if not np.isfinite(interval_s) or interval_s <= 0:
+                raise ValueError("gradient_update_interval must be positive")
+            gradient_times_s = np.arange(0, time_s[-1], interval_s)
+            gradient_times_s = np.append(gradient_times_s, time_s[-1])
+
+        rng = np.random.default_rng(rand_seed)
+        if phase_mode == "random":
+            initial_phases = rng.uniform(0, 2 * np.pi, (numFields, len(modes)))
+        elif phase_mode == "zero":
+            initial_phases = np.zeros((numFields, len(modes)))
+        else:
+            if phases is None or any(mode not in phases for mode in modes):
+                raise ValueError("custom phases must provide every occupied (state, m) mode")
+            initial_phases = np.broadcast_to(
+                np.asarray([phases[mode] for mode in modes], dtype=float),
+                (numFields, len(modes)),
+            )
+            if not np.isfinite(initial_phases).all():
+                raise ValueError("custom phases must be finite")
+
+        # A real laboratory field Re[g exp(-i omega t)] has the rotating
+        # component (g_x + i g_y)/2 in the positive-gamma solver convention.
+        factor = const.c * axion.g_aNN * np.sqrt(
+            (total_mass * unit.kg / axion.m_a) * const.hbar**3 * const.c / (2 * axion.m_a)
+        )
+        gamma = sample.gamma.to_value(unit.rad * unit.Hz / unit.T)
+        if gamma == 0:
+            raise ValueError("sample gamma must be nonzero")
+        if gamma < 0:
+            raise ValueError("Earth-bound rotating-frame fields currently require positive gamma")
+        self.numFields = numFields
+        field = np.zeros((numFields, len(time_s)), dtype=complex)
+        for index, (name, m) in enumerate(modes):
+            samples = []
+            for delay in gradient_times_s:
+                _, _, radii, grad_r, grad_theta, grad_phi = axion.findGradientsAlongDirection(
+                    stateCoefficients={(name, m): 1}, station=station,
+                    meas_time=start_time + delay * unit.s, truncRadius=station.R,
+                    include_lorentz_boost=include_lorentz_boost,
+                )
+                point = np.argmin(np.abs(radii - station.R))
+                local = unit.Quantity([grad_r[point], grad_theta[point], grad_phi[point]])
+                projected = sample_axes @ local
+                samples.append((factor * (projected[0] + 1j * projected[1])).to_value(
+                    unit.Hz, equivalencies=unit.dimensionless_angles()
+                ) / (2 * gamma))
+            samples = np.asarray(samples)
+            if len(samples) == 1:
+                phasor = np.full(len(time_s), samples[0], dtype=complex)
+            else:
+                phasor = np.interp(time_s, gradient_times_s, samples.real) + 1j * np.interp(
+                    time_s, gradient_times_s, samples.imag
+                )
+            offset = ((axion.nu_a - RCF_freq) + axion.states[name]["eigenE"] / const.h).to_value(unit.Hz)
+            if abs(offset) >= 0.5 / dt:
+                raise ValueError(f"Mode {name} exceeds the rotating-frame Nyquist frequency")
+            field += (np.sqrt(masses[index] / total_mass)
+                      * np.exp(1j * initial_phases[:, index, None])
+                      * phasor[None, :] * np.exp(-2j * np.pi * offset * time_s)[None, :])
+        self.B_vec = np.zeros((numFields, len(time_s), 3)) * unit.T
+        self.B_vec[:, :, 0] = field.real * unit.T
+        self.B_vec[:, :, 1] = field.imag * unit.T
+
     def setAxionFieldByDiscreteFreqs(
         self,
         frequencies: np.ndarray | list,
@@ -857,9 +985,7 @@ class Simulations:
             rate = params["rate"]
             duration = params["duration"]
 
-            RCF_freq: Quantity = axion.nu_a_eff
-
-            use_stoch = True
+            RCF_freq = params.get("RCF_freq")
 
             # initialize simulation
             simu = Simulation(
@@ -960,18 +1086,12 @@ class Simulations:
             params = entry.params
             # set fields
             tic = time.perf_counter()
-            simu.excField.setAxionFields(
-                axion=params["axion"],
-                timeStep_s=simu.timeStep,
-                timeLen=simu.timeLen,
-                simuRate=simu.rate,
-                duration=simu.duration,
-                use_stoch=True,
-                RCF_freq=simu.RCF_freq,
-                numFields=params["numFields"],
-                rand_seed=params["rand_seed"],
-                B_a_rms=params["B_a_rms"],
-                makePlot=False,
+            # Flat model-specific keys remain supported for existing callers.
+            options = dict(params)
+            options.update(params.get("model_options", {}))
+            params["axion"].setAxionFields(
+                field=simu.excField, simulation=simu, options=options,
+                numFields=params["numFields"], rand_seed=params["rand_seed"],
                 verbose=verbose,
             )
             toc = time.perf_counter()
@@ -1185,7 +1305,7 @@ class Simulation(PhysicalObject):
     def __init__(
         self,
         name: str | None = "NMR simulation",
-        axion: MilkyWayAxionHalo | None = None,
+        axion: AxionSimulationModel | None = None,
         sample: Sample | None = None,
         magnet: Magnet | None = None,
         excField: MagField | None = None,
@@ -1277,34 +1397,31 @@ class Simulation(PhysicalObject):
         self.init_M_phi_rad = init_M_phi.to_value(unit.rad)
 
         # TODO：be more smart in setting rate and duration
-        # set rotating frame frequency
-        if RCF_freq is None or type(RCF_freq) != Quantity:
-            self.RCF_freq = (self.sample.gamma / (2 * PI) * self.magnet.B0).to(unit.MHz)
-        else:
-            self.RCF_freq = RCF_freq.to(unit.MHz)
-
-        self.trjry = None
-
-        # ---------------------------- set duration ----------------------------#
+        # Each model supplies its own timing defaults and rotating frequency.
         FWHM_freq: Quantity[unit.Hz] = np.abs(
             self.magnet.FWHM_B0 * sample.gamma / (2 * PI)
         )
-        # find Tdelta
         self.Tdelta = 1 / (np.pi * FWHM_freq)
         self.T2star = (1.0 / (1.0 / self.Tdelta + 1 / self.sample.T2)).si
-        if duration is None:
-            if self.axion is not None:
-                self.duration = np.amin(
-                    [
-                        3.2e3 * self.axion.tau_a_est,
-                        1.5e2 * self.T2star,
-                    ]
-                )
-            else:
-                self.duration = 2e2 * self.T2star
+        if self.axion is None:
+            default_RCF = self.sample.gamma / (2 * PI) * self.magnet.B0
+            default_duration = 2e2 * self.T2star
+            axion_decoherence_rate = 0 * unit.Hz
         else:
-            self.duration = duration
-        # ---------------------------------------------------------------------------- #
+            default_RCF, default_duration, axion_decoherence_rate = (
+                self.axion.simulationDefaults(self.T2star)
+            )
+        if RCF_freq is None:
+            RCF_freq = default_RCF
+        self.RCF_freq = RCF_freq.to(unit.MHz)
+        if duration is None:
+            if default_duration is None:
+                raise ValueError("This axion model requires an explicit simulation duration")
+            duration = default_duration
+        self.duration = duration
+        if rate is None and axion_decoherence_rate is None:
+            raise ValueError("This axion model requires an explicit simulation rate")
+        self.trjry = None
 
         # -----------------------------set magnet--------------------------------------- #
         # estimate the necessary data points for sampling the inhomogeneity
@@ -1331,10 +1448,8 @@ class Simulation(PhysicalObject):
 
         # ---------------------------- simulation rate ----------------------------#
         T2star_relaxation_rate = 1 / self.T2star
-        if self.axion is not None:
-            axion_decoherence_rate = 1 / self.axion.tau_a_est.to(unit.s)
-        else:
-            axion_decoherence_rate = 0.0
+        if axion_decoherence_rate is None:
+            axion_decoherence_rate = 0 * unit.Hz
         nu_L_spread = self.sample.gamma / (2 * PI) * magnet.B_spread - self.RCF_freq
         nu_L_abs_max = max(np.abs(nu_L_spread))
         nu_L_range = max(nu_L_spread) - min(nu_L_spread)

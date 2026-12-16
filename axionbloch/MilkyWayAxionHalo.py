@@ -23,6 +23,20 @@ class MilkyWayAxionHalo:
     """
 
     # ----------- parameters ----------- #
+    def simulationDefaults(self, T2star):
+        """Return the model's rotating frequency, duration and decoherence rate."""
+        return (self.nu_a_eff, min(3.2e3 * self.tau_a_est, 1.5e2 * T2star),
+                1 / self.tau_a_est.to(unit.s))
+
+    def setAxionFields(self, field, simulation, options, numFields, rand_seed, verbose=False):
+        """Generate simulation fields using this halo's stochastic spectrum."""
+        field.setAxionFields(
+            axion=self, timeStep_s=simulation.timeStep, timeLen=simulation.timeLen,
+            simuRate=simulation.rate, duration=simulation.duration, use_stoch=True,
+            RCF_freq=simulation.RCF_freq, numFields=numFields, rand_seed=rand_seed,
+            B_a_rms=options.get("B_a_rms"), makePlot=False, verbose=verbose,
+        )
+
     # Compton frequency
     nu_a: Quantity[unit.Hz]
     # axion mass

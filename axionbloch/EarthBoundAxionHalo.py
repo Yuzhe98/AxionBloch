@@ -446,6 +446,38 @@ plot_earth_grav_potential = plot_earth_grav_potential
 
 
 class EarthBoundAxionHalo(GravBoundAxionHalo):
+    def simulationDefaults(self, T2star):
+        """Return defaults; this model requires explicit duration and rate."""
+        return self.nu_a, None, None
+
+    def setAxionFields(self, field, simulation, options, numFields, rand_seed, verbose=False):
+        """Generate simulation fields from the occupied bound states."""
+        state_masses = options.get("state_masses")
+        if state_masses is None:
+            try:
+                total_mass = options["total_mass"]
+                populations = options["state_populations"]
+            except KeyError as exc:
+                raise ValueError("Specify state_masses or total_mass and state_populations") from exc
+            values = np.asarray(list(populations.values()), dtype=float)
+            if (not len(values) or not np.isfinite(values).all()
+                    or np.any(values < 0) or not np.isclose(values.sum(), 1)):
+                raise ValueError("state_populations must be nonnegative and sum to one")
+            state_masses = {name: total_mass * fraction for name, fraction in populations.items()}
+        elif "total_mass" in options or "state_populations" in options:
+            raise ValueError("Specify state_masses or total_mass and state_populations, not both")
+        field.setEarthBoundAxionFields(
+            axion=self, sample=simulation.sample, station=options["station"],
+            start_time=options["start_time"], state_masses=state_masses,
+            m_populations=options.get("m_populations"), timeStep=simulation.timeStep,
+            timeLen=simulation.timeLen, RCF_freq=simulation.RCF_freq,
+            numFields=numFields, rand_seed=rand_seed,
+            phase_mode=options.get("phase_mode", "random"), phases=options.get("phases"),
+            include_lorentz_boost=options.get("include_lorentz_boost", True),
+            gradient_update_interval=options.get("gradient_update_interval"),
+            sample_axes=options.get("sample_axes"),
+        )
+
     # Create the "axion stream" (axion field) object
     # you can get properties of the axion field, computed based on the input information
     nu_a: Quantity[unit.Hz] | None = None  # axion Compton frequency

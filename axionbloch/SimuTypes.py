@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 # Standard typing utilities
-from typing import TYPE_CHECKING, TypedDict
+from typing import TYPE_CHECKING, Any, NotRequired, Protocol, TypedDict
 
 # Only import these for type checking to avoid circular imports or runtime overhead
 if TYPE_CHECKING:
@@ -25,7 +25,24 @@ from axionbloch.Apparatus import Magnet  # magnet
 from axionbloch.dependency import *  # physical quantity with units
 from axionbloch.MilkyWayAxionHalo import \
     MilkyWayAxionHalo  # axion field information
+from axionbloch.EarthBoundAxionHalo import EarthBoundAxionHalo
+from axionbloch.Station import Station
 from axionbloch.Sample import Sample  # NMR sample
+
+
+class AxionSimulationModel(Protocol):
+    """Interface required by the simulation engine for an axion model.
+
+    ``simulationDefaults`` returns (rotating frequency, duration, decoherence
+    rate); either timing default may be None to require an explicit value.
+    """
+
+    def simulationDefaults(self, T2star: Quantity) -> tuple: ...
+
+    def setAxionFields(
+        self, field: MagField, simulation: Simulation, options: dict[str, Any],
+        numFields: int, rand_seed: int | None, verbose: bool = False,
+    ) -> None: ...
 
 
 # -------------------------------------------------------------------
@@ -44,8 +61,11 @@ class SimuParams(TypedDict):
     key_info : dict
         Arbitrary metadata (e.g. ``{"nu_a": axion.nu_a}``), printed during
         verbose runs and stored alongside results.
-    axion : MilkyWayAxionHalo
-        Axion field model object.
+    axion : AxionSimulationModel
+        Axion field model object implementing the simulation interface.
+    model_options : dict, optional
+        Model-specific field parameters. Values here take precedence over
+        legacy model-specific parameters at the top level.
     sample : Sample
         NMR sample object.
     magnet : Magnet
@@ -68,14 +88,26 @@ class SimuParams(TypedDict):
         Output sampling rate of the simulation.
     duration : Quantity [s]
         Total duration of the simulation.
+
+    Earth-bound runs additionally require `station`, scalar `start_time`,
+    and either `state_masses` or `total_mass` plus `state_populations`.
+    `m_populations` maps state labels to magnetic-substate fractions, with
+    equal fractions by default. `phase_mode` is random, zero, or custom.
+    Custom `phases` map (state, m) to initial phases in radians.
+    `sample_axes` contains right-handed x, y, z rows in the local
+    radial/theta/phi basis. The default has the bias along the radial axis.
+    `gradient_update_interval` requests interpolation of gradients over
+    time; None freezes them at the start. Earth-bound runs require explicit
+    `rate` and `duration` and currently support positive gyromagnetic ratios.
     """
 
     key_info: object | None = {}  # key information for the simulation
-    axion: MilkyWayAxionHalo  # axion field object
+    axion: AxionSimulationModel  # axion field object
+    model_options: NotRequired[dict[str, Any]]
     sample: Sample  # NMR sample
     magnet: Magnet  # magnetic field apparatus
     excField: MagField  # excitation (magnetic) field
-    B_a_rms: Quantity | None  # RMS axion-induced magnetic field
+    B_a_rms: NotRequired[Quantity | None]  # legacy flat model option
     numFields: int  # number of magnetic fields
     rand_seed: int  # random seed for reproducibility
     init_M: Quantity | None  # initial magnetization magnitude
@@ -83,6 +115,18 @@ class SimuParams(TypedDict):
     init_M_phi: Quantity  # initial azimuthal angle of magnetization
     rate: Quantity | None  # simulation rate
     duration: Quantity | None  # simulation duration
+    station: NotRequired[Station]
+    start_time: NotRequired[Time]
+    state_masses: NotRequired[dict[str, Quantity]]
+    total_mass: NotRequired[Quantity]
+    state_populations: NotRequired[dict[str, float]]
+    m_populations: NotRequired[dict[str, dict[int, float]]]
+    phase_mode: NotRequired[str]
+    phases: NotRequired[dict[tuple[str, int], float]]
+    RCF_freq: NotRequired[Quantity]
+    sample_axes: NotRequired[np.ndarray]
+    include_lorentz_boost: NotRequired[bool]
+    gradient_update_interval: NotRequired[Quantity | None]
 
 
 # -------------------------------------------------------------------
