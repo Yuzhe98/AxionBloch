@@ -1,0 +1,170 @@
+
+\subsubsection{Pure \(1s\) Population}
+In this benchmark, we consider all ALPs occupying the ground state. Motivated by the self-interaction-induced capture mechanism of Ref.~\cite{budker_generic_2023}, we consider the pure $1s$ benchmark as an idealized limiting case in which 
+captured ALPs efficiently relax into the gravitational ground state. Whether this limit can be realized for Earth remains
+to be established.
+
+The ALP field of this single-mode \(1s\) state configuration is
+\begin{equation}
+    a_{1s}(\mathbf r,t) =
+    \sqrt{\frac{2N_\phi\hbar^3c}{m_\phi}}\,
+    \frac{R_{10}(r)}{\sqrt{4\pi}}
+    \cos(2\pi\nu_{1s}t-\vartheta)\,,
+    \label{eq:benchmark-1s-field}
+\end{equation}
+where \(R_{10}(r)\) is the real part of the radial wavefunction of the ground state, \(1/\sqrt{4\pi}\) comes from the normalized spherical harmonic for ground state, and \(\nu_{1s}\) is defined following Eq.~\ref{eq:bound_mode_frequency}.
+
+At the ALP Compton frequency probed by the experiment, around $\SI{1.35}{\MHz}$, the $1s$ halo has a radius $$R_{90}\simeq\SI{4.56e3}{\km}\simeq0.716R_\oplus\,.$$
+
+The intrinsic spatial gradient of this state is purely
+radial. Therefore, it does not directly drive transverse
+spin precession for the radial bias field used in the
+experiment. A transverse gradient arises from the relative laboratory motion as indicated in Eq.~\ref{eq:gradient-boost-NR}.
+
+In the ideal static gravitational potential, there is only one state that is populated and the coherence time of the oscillation given by Eq.\,\eqref{eq:bound_mode_frequency} is infinite. The finite observation time and the spin-relaxation time of the detector determine the experimental response.
+
+\subsubsection{Pure \(2p,m\) Population}
+Self-interaction-induced capture may populate excited states if subsequent relaxation is incomplete \cite{budker_generic_2023}. In this case, these states may remain occupied on the relevant time scales. \DB{Is it possible to point to a reference where this would be discussed?} We consider an idealized case of population confined to the $2p$ multiplet to isolate the contribution of the lowest bound states with nonzero orbital angular momentum. Equal incoherent occupation of its three magnetic substates is assumed for simplicity, to give a population with no preferred orientation.
+
+Interactions with rotating terrestrial matter could in principle transfer angular momentum to the bound ALP
+population and favor co-rotating modes. Establishing this mechanism requires a calculation of the relevant transition rates and would generally imply unequal occupation of the magnetic substates.
+
+The ALP field of this benchmark is
+\begin{equation}
+\begin{split}
+a_{2p}(\mathbf r,t)
+={}&
+\sqrt{\frac{2N_\phi\hbar^3c}{m_\phi}}\,
+\frac{R_{21}(r)}{\sqrt{4\pi}}
+\Bigg[
+\cos\theta\,
+\cos(2\pi\nu_{2p}t-\vartheta_0)
+\\
+&+\frac{\sin\theta}{\sqrt{2}}
+\Big\{
+\cos(2\pi\nu_{2p}t+\varphi-\vartheta_{-1})
+\\
+&\hspace{3.5em}
+-\cos(2\pi\nu_{2p}t-\varphi-\vartheta_{+1})
+\Big\}
+\Bigg]\,.
+\end{split}
+\label{eq:benchmark-2p-field}
+\end{equation}
+Here \(R_{21}\) is the real part of the radial wavefunction of the \(2p\) state,  \((\theta, \varphi)\) labels the spatial angles, and the three initial phases \(\vartheta_m\), with \(m = \pm 1, 0\), are independently distributed over \([0,2\pi)\) such that
+$$\left\langle e^{i(\vartheta_m-\vartheta_{m'})}\right\rangle
+=\delta_{mm'}\,.$$
+The numerical factors \(\dfrac{1}{\sqrt{4\pi}}\) and \(\dfrac{1}{\sqrt2}\) involve the normalized spherical harmonics computed with each mode containing \(N_\phi/3\) ALPs.
+
+At the ALP Compton frequency probed by the experiment,
+\SI{1.35}{\MHz}, the incoherent, $m$-averaged $2p$
+halo has a radius
+$$R_{90}\simeq\SI{5.90e3}{\km}\simeq0.926R_\oplus\,.$$
+
+The intrinsic angular-gradient contribution to the signal can be computed following Eq.\,\eqref{eq:eigenstate-gradient}. In particular, in the Earth-centered inertial frame, 
+\begin{equation}
+\sqrt{\left\langle
+\left|\boldsymbol{\nabla}_{\rm ang}a_{2p}\right|^2
+\right\rangle_{\vartheta}}
+=
+\sqrt{\frac{N_\phi\hbar^3c}{m_\phi}\,
+\mathcal G_{{\rm ang},2p}(r)}\,,
+\label{eq:benchmark-2p-averaged-gradient}
+\end{equation}
+where
+\begin{equation}
+\mathcal G_{{\rm ang},2p}(r)
+=
+\frac{1}{3}
+\sum_{m=-1}^{1}
+\left|
+\boldsymbol{\nabla}_{\rm ang}\psi_{21m}
+\right|^2
+=
+\frac{|R_{21}(r)|^2}{2\pi r^2}\,.
+\label{eq:benchmark-2p-angular-gradient}
+\end{equation}
+The average is taken over the independent random phases
+of the three equally occupied magnetic substates. The corresponding squared Rabi frequency is directly proportional to the quantity in Eq.\,\eqref{eq:benchmark-2p-averaged-gradient}. The full laboratory frame gradient also includes the relative laboratory motion term as indicated in Eq.\,\eqref{eq:gradient-boost-NR}.
+
+Since the three magnetic substates are degenerate in
+the spherical PREM potential, their occupation does
+not introduce an intrinsic frequency spread. Similar to the ground-state benchmark, the ideal field has a single frequency in the Earth-centered frame, which gives an unbound intrinsic coherence time.
+
+
+\subsubsection{Incoherent Equal Occupation of Selected Levels}
+Capture may populate several gravitationally bound states whose populations persist if subsequent relaxation is inefficient \cite{budker_generic_2023}. To represent this possibility, we consider an incoherent mixture of first few levels. Due to the absence of the halo formation history, we assume equal occupation of the individual $(n,\ell,m)$ modes as an idealization of capture at comparable rates. The incoherent occupation is motivated by the accumulation through many statistically independent capture events, which samples uncorrelated phases of the incident ALPs. We assume that capture and subsequent evolution do not establish persistent phase correlations between distinct bound modes.
+
+We restrict this benchmark to the first few levels whose modes have appreciable transverse laboratory-frame ALP gradients at Earth's surface, as described by the numerical gradient profiles. We consider equal incoherent occupation of all magnetic substates of the ten lowest-energy levels in the PREM potential, comprising $1s$, $2p$, $2s$, $3d$, $3p$, $4f$, $3s$, $4d$, $4p$, and $5g$. This gives 38 individual $(n,\ell,m)$ modes and an ensemble-averaged population with no preferred orientation (or any other polarization moments of nonzero rank).
+
+The upper occupied level is a benchmark assumption, and we assess this truncation by extending the population to the lowest 21 and 40 levels. If we consider a fixed total halo mass, for instance $M_{\rm sweep}$, the corresponding root-mean-square transverse laboratory-frame gradients at Earth's surface are approximately $0.8$ and $0.6$ times the ten-level value,
+respectively. When each population is normalized to its own halo-mass upper bound, for instance considering the upper mass constraint $M_*$ as described in \eqref{eq:upper halo mass}, these ratios become approximately $0.3$
+and $0.2$.
+
+With each magnetic mode containing \(N_\phi/38\) ALPs, the ALP field becomes
+\begin{equation}
+\begin{split}
+a_{\mathcal S_{10}}(\mathbf r,t)
+={}&
+\sqrt{\frac{2N_\phi\hbar^3c}{38m_\phi}}\,
+\operatorname{Re}\!\Biggl[
+\sum_{(n,\ell)\in\mathcal S_{10}}
+\sum_{m=-\ell}^{\ell}
+R_{n\ell}(r)Y_\ell^m(\theta,\varphi)
+\\
+&\qquad\qquad\qquad\qquad\qquad\qquad
+e^{-i2\pi\nu_{n\ell}t+i\vartheta_{n\ell m}}
+\Biggr]\,.
+\end{split}
+\end{equation}
+Here \(\mathcal S_{10}=\{(1,0),(2,1),(2,0),(3,2),(3,1),(4,3),(3,0),(4,2),(4,1),(5,4)\}\). $R_{n\ell}(r)$ is the normalized radial eigenfunctions, and \(Y_\ell^m(\theta,\varphi)\) denotes the spherical harmonics. The initial phases \(\vartheta_{n\ell m}\) are independently  distributed such that
+\begin{equation}
+\left\langle
+e^{i(\vartheta_{n\ell m}-\vartheta_{n'\ell'm'})}
+\right\rangle
+=
+\delta_{nn'}\delta_{\ell\ell'}\delta_{mm'}\,.
+\end{equation}
+
+The halo radius \(R_{90}\) contains 90\% of the total ensemble-averaged halo mass\YZ{call it $R_{\SI{90}{\%}}$?} \DB{I thing $R_{90}$ is OK}, including all seven levels. At an ALP Compton frequency of \SI{1.35}{\MHz}, equal incoherent occupation of all magnetic substates of the seven lowest-energy levels gives a halo radius 
+\begin{equation}
+R_{90}\simeq 1.12\times10^4\,\textrm{km}
+\simeq1.76R_\oplus\,.
+\end{equation}
+
+The intrinsic angular-gradient contribution to the signal can be written as 
+\begin{equation}
+    \left\langle
+\left|\boldsymbol{\nabla}_{\rm ang}a_{\mathcal S_{10}}\right|^2
+\right\rangle_{\vartheta}
+=
+\frac{N_\phi\hbar^3c}{m_\phi}\,
+\mathcal G_{\rm ang}(r)\,,
+\label{eq:case3_averaged_gradient}
+\end{equation}
+where
+\begin{equation}
+    \begin{aligned}
+    \mathcal G_{\rm ang}(r)&=\frac{1}{38}
+    \sum_{(n,\ell)\in\mathcal S_{10}}
+    \sum_{m=-\ell}^{\ell}
+    \left|\boldsymbol{\nabla}_{\rm ang}\psi_{n\ell m}\right|^2\\
+    &= \frac{1}{38}
+    \sum_{(n,\ell)\in\mathcal S_{10}}\frac{\ell(\ell+1)(2\ell+1)}{4\pi r^2}
+|R_{n\ell}(r)|^2\,.
+\end{aligned}
+\end{equation}
+The average here is taken over the independent random phases.
+
+Since the selected $(n,\ell)$ levels have different energies in the PREM potential, their occupation introduces a frequency spread. At the ALP Compton frequency \SI{1.35}{\MHz}, the lowest and the highest of the ten levels are separated by $E_{5g}-E_{1s}\simeq\SI{3.48e-18}{\eV}$,
+which corresponds to a frequency span $\Delta\nu_{\rm span}\simeq\SI{0.84}{\milli\Hz}$ and to a time
+\begin{equation}
+\tau_{\rm span}
+\equiv
+\frac{1}{\Delta\nu_{\rm span}}
+=
+\frac{h}{E_{\max}-E_{\min}}\,
+\simeq 1.19\times10^3\,\mathrm{s}
+\simeq 19.8\,\mathrm{min}\,.
+\end{equation}
+The gradient envelope can vary through interference between the discrete modes, while each mode remains monochromatic in the ideal static potential.

@@ -1,0 +1,1343 @@
+% \documentclass[aps,prd,nofootinbib,twocolumn,superscriptaddress,preprintnumbers,balancelastpage,longbibliography]{revtex4-1}
+\documentclass[superscriptaddress,
+floatfix,
+reprint,
+%superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+nofootinbib,
+%nobibnotes,
+%bibnotes,
+amsmath,amssymb,
+aps,
+prd,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+]{revtex4-1}
+\usepackage{placeins}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{lipsum}
+% \usepackage{comment}
+\usepackage{gensymb}
+
+\usepackage{physics}
+
+\usepackage{graphicx, color, hepunits}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{float}
+\usepackage{filecontents}
+\usepackage{multirow}
+\usepackage{slashed}
+\usepackage{verbatim}
+% \usepackage[colorlinks=true % false: boxed links; true: colored links
+% ,urlcolor=purple % color of external links
+% ,anchorcolor=blue
+% ,citecolor=blue % color of links to bibliography
+% ,filecolor=magenta  % color of file links
+% ,linkcolor=blue % color of internal links
+% ,menucolor=blue
+% ,linktocpage=true
+% ,pdfproducer=medialab
+% ,pdfa=true
+% ]{hyperref}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{soul}
+% \let\vec\mathbf
+% \usepackage[sorting = none, backend = bibtex, style=numeric-comp]{biblatex}
+% \addbibresource{References.bib}
+
+\usepackage{changes}
+\usepackage{tikz}
+\usepackage[european]{circuitikz}
+
+
+\newcommand{\VG}[1]{ \textcolor{red}{(VG: #1)} }
+\newcommand{\SK}[1]{ \textcolor{orange}{(SK: #1)} }
+\newcommand{\SKc}[1]{ \textcolor{orange}{#1} }
+\newcommand{\DB}[1]{\textcolor{blue}{(DB: #1)}}
+\newcommand{\YP}[1]{\textcolor{purple}{(YP: #1)}}
+\newcommand{\MB}[1]{ \textcolor{green}{(MB: #1)} }
+\newcommand{\YZ}[1]{ \textcolor{purple}{(Yuzhe: #1)} }
+\newcommand{\JE}[1]{ \textcolor{OliveGreen}{(JE: #1)}}
+\newcommand{\JW}[1]{ \textcolor{cyan}{Julian: #1}}
+
+\newcommand{\kp}[2][red]{\textcolor{#1}{* #2}}
+\newcommand{\new}[2][red]{\textcolor{#1}{#2}}
+% \newcommand{\gagg}{g_{a \gamma \gamma}}
+% \newcommand{\mpl}{M_{\rm pl}}
+
+% \newcommand{\es}[2] {\begin{equation} \label{#1} \begin{split} #2 \end{split} \end{equation}}
+% \DeclareMathOperator{\csch}{csch}
+
+
+% SI unit
+\usepackage{siunitx}
+%\sisetup{evaluate-expression}
+\DeclareSIUnit\torr{torr}
+\DeclareSIUnit\ppm{ppm}
+\DeclareSIUnit\ppb{ppb}
+\DeclareSIUnit\bar{bar}
+\DeclareSIUnit\gauss{G}
+\DeclareSIUnit\neV{\nano\electronvolt}
+\DeclareSIUnit\peV{\pico\electronvolt}
+\sisetup{print-unity-mantissa=false}  % To display only the exponent (i.e., 10⁻¹¹ instead of 1 × 10⁻¹¹) 
+\sisetup{separate-uncertainty = false} % use parenthesis style for uncertainty
+% \sisetup{uncertainty-mode = separate} % use +/- style for uncertainty
+\sisetup{uncertainty-mode = compact-marker} % turn this on to use style like 123.45(1.20)
+% otherwise we  turn this on to use style like 123.45(120)
+
+\begin{document}
+
+\title{
+%QCD axion strings from string theory axions and large cycles
+Search for Earth Bound Axionlike Dark Matter 
+}
+
+\author{Jiawei (Vivian) Gao}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\affiliation{Berkeley Center for Theoretical Physics, University of California, Berkeley, CA 94720, U.S.A.}
+\author{Deniz Aybas}
+\affiliation{Department of Physics, University of California at Berkeley, Berkeley, California 94720-7300, USA}
+\author{Hendrik Bekker}
+\affiliation{Johannes Gutenberg-Universit{\"a}t Mainz, 55099 Mainz, Germany}
+\affiliation{Helmholtz Institute Mainz, 55128 Mainz, Germany}
+\affiliation{GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany}
+\author{Joshua Eby}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\affiliation{Berkeley Center for Theoretical Physics, University of California, Berkeley, CA 94720, U.S.A.}
+\author{Derek F. Jackson Kimball}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\affiliation{Berkeley Center for Theoretical Physics, University of California, Berkeley, CA 94720, U.S.A.}
+\author{Chaitanya Paranjape}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\author{Gilad Perez}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\author{Wolfram Ratzinger}
+\affiliation{Theoretical Physics Group, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, U.S.A.}
+\author{Declan W. Smith}
+\affiliation{Department of Physics, Boston University, Boston, Massachusetts 02215, USA}`
+\author{Alexander\,O.\,Sushkov}
+\affiliation{Department of Physics, Boston University, Boston, Massachusetts 02215, USA}
+\affiliation{Department of Electrical and Computer Engineering, Boston University, Boston, Massachusetts 02215, USA}
+\affiliation{Photonics Center, Boston University, Boston, Massachusetts 02215, USA}
+\author{Julian Walter}
+\affiliation{Johannes Gutenberg-Universit{\"a}t Mainz, 55099 Mainz, Germany}
+\affiliation{Helmholtz Institute Mainz, 55128 Mainz, Germany}
+\affiliation{GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany}
+\author{Arne Wickenbrock}
+\affiliation{Johannes Gutenberg-Universit{\"a}t Mainz, 55099 Mainz, Germany}
+\affiliation{Helmholtz Institute Mainz, 55128 Mainz, Germany}
+\affiliation{GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany}
+\author{Yuzhe Zhang}
+\affiliation{Johannes Gutenberg-Universit{\"a}t Mainz, 55099 Mainz, Germany}
+\affiliation{Helmholtz Institute Mainz, 55128 Mainz, Germany}
+\affiliation{GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany}
+\author{Dmitry Budker}
+\affiliation{Johannes Gutenberg-Universit{\"a}t Mainz, 55099 Mainz, Germany}
+\affiliation{Helmholtz Institute Mainz, 55128 Mainz, Germany}
+\affiliation{GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany}
+\affiliation{Department of Physics, University of California at Berkeley, Berkeley, California 94720-7300, USA}
+
+\VG{Currently,the institution has not been put correctly}
+
+
+\date{\today}
+
+\begin{abstract}
+Ultralight bosonic dark matter may be gravitationally bound to the Earth and form a local halo. The Earth-bound halo may have density exceeding that of the Galactic dark matter by many orders of magnitude. We report a search for such an Earth-bound halo of axionlike particles (ALPs) with the Cosmic Axion Spin Precession Experiment (CASPEr-Gradient). A thermally polarized methanol sample probes the gradient coupling of ALPs to proton spins in a \SI{48}{\Hz} band centered at around \SI{1.35}{\MHz}, which corresponds to the ALP masses near \SI{5.6}{\neV}$/c^2$. At this mass, the gravitational Bohr radius is much smaller than the Earth, and the halo resides in the Earth's interior. We describe the signal in terms of the bound states of the ALP field in the gravitational potential of a realistic Earth-density model, and evaluate the field gradient seen by a detector on the rotating surface (Earth) for several benchmark populations of these states. No signal attributable to ALPs is found. For a reference halo mass of $4\times10^{-9}$ Earth masses, the measurement is sensitive to ALP-proton couplings of order $\SI{1e-9}{\per\GeV}$.
+\end{abstract}
+\maketitle
+
+\section{TO-DO list}
+\begin{itemize}
+    \item APS Conference confirmation: Abstract; Funding Acknowledgement; Team Acknowledgement: List Team names for abstract authors where results are shared and combined into one original work (e.g. LIGO; COMPASS); author confirmation
+    \item For CASPEr Mainz team: rescan the frequency range. 
+    \item Candidate check: is our check too strict?
+    \item Julian and Yuzhe: polish data analysis section
+    \item Vivian: adjust theory part
+    \item one question to Vivian: what is the most interesting ALP mass/frequency range
+    \item \sout{NMR simulation trying to answer the signal linewidth question.} 
+    \item in the appendix, mention about the linewidth. 
+    \item total DM mass bound by Earth: what value can be realistic? 
+    \item \YZ{I will check it} AxionBloch solver: The current solver uses a grid spanning negative and positive radius and retains both even and odd solutions for \(l=0\). A physical regular radial solution requires \(u(0)=0\); the retained even solutions fail that condition. So it affects the entire s-state sequence. If \(u(0)=rR(r)\neq0\), we have blow up \(R(r)\), which is unphysical.
+\begin{figure}
+        \centering
+        \includegraphics[width=1.3\linewidth]{illustration of issue with AxionBloch.png}
+    \end{figure}
+    \item \YZ{I will calculate on this. mind the coherent / incoherent superposition} Averaged m 2p and incoherent superposed case (We consider equal incoherent occupation of all magnetic substates of the seven lowest-energy levels in the PREM potential, comprising $1s$, $2p$, $2s$, $3d$, $3p$, $4f$, and $3s$. This gives 21 individual $(n,\ell,m)$ modes and an ensemble-averaged population with no preferred orientation. we can also consider less states, may need discussion) need to be calculated. Averaged m 2p will remove both the angular gradients and the density distribution in angular direction, because \[\begin{aligned}
+    \frac13\sum_m|\partial_r\psi_m|^2
+    &=\frac{|R'|^2}{4\pi},\\
+    \frac13\sum_m\left|\frac1r\partial_\theta\psi_m\right|^2
+    &=\frac{|R|^2}{4\pi r^2},\\
+    \frac13\sum_m\left|\frac1{r\sin\theta}\partial_\varphi\psi_m\right|^2
+    &=\frac{|R|^2}{4\pi r^2}.
+    \end{aligned}\]  
+    \[\frac13\sum_{m=-1}^{1}|\psi_{21m}|^2
+=\frac{|R_{21}(r)|^2}{4\pi}.\]
+    \item Discuss how halo radius is defined for each benchmark (such as \(R_{90}\), \(R_{\rm rms}\), etc.?) \YZ{Vivian please check what radius peope usually like to use}\YZ{after Vivian's survey: no standard choice. We can choose one we like}
+    \item need graph of gradient which includes 1s,2p(average m), and incoherent uniformly distributed first 7 states that contribute the most to the detector
+    \item need ALP density distribution plot which includes 1s,2p(average m), and incoherent uniformly distributed first few states that contribute the most to the detector - appendix
+    \item need daily modulation plot for 1s, 2p averaged m (currently I think we only have 2p, m=0) + incoherent uniformly distributed states - appendix
+    \item \YZ{Let us discuss what figures to include}
+\end{itemize}
+
+\section{Introduction}
+Cosmological signals point towards the existence of dark matter as a way to explain observations on a variety of cosmic spatial scales. While the nature of dark matter remains unknown, the axion and axionlike particles (ALPs) are among the compelling candidates. Axions are particularly well motivated as they also provide a solution for the strong CP \footnote{Here CP refers to the combined symmetry of charge conjugation (C) and parity transformation (P). } \cite{abbott_cosmological_1983, dine_not-so-harmless_1983,peccei_constraints_1977, peccei_cp_1977,preskill_cosmology_1983} and hierarchy problems \cite{graham_cosmological_2015,banerjee_coherent_2019}. (Graham, Kaplan, Ragendran; Gilad Perez (?)). \VG{send email to Gilad about this}
+In the following, we use the acronym ALP to generically refer to either axions or axionlike particles.
+
+\begin{comment}
+For the range of parameters relevant for the present study, we will deal with different halo configurations. One with ensembles of ALPs with large quantum occupation numbers which can be described as a classical (pseudoscalear) field:  
+\begin{equation}
+\phi(t) = \phi_0 \cos{\omega_{\phi} t}\, \label{eq:virialized_field},
+\end{equation}
+where the oscillation is near 
+the Compton frequency
+\begin{equation}
+\omega_{\phi} = 2 \pi\nu_{\phi} = m_{\phi} c^2/\hbar\,,   
+\end{equation}
+where $m_{\phi}$ is the mass of the ALP and $\hbar$ is the Planck constant. The amplitude $\phi_0$ is determined by the local dark matter density according to
+\begin{equation}
+\phi_0 = \hbar \sqrt{2 \rho_{\text{DM}}}/(m_{\phi} c)\,.
+\end{equation}
+
+The other halo configuration is where ALPs are in a relatively cold and static configuration, with 100\%
+of the ALPs occupying the precise ground state of the macroscopic system. 
+
+\end{comment}
+
+
+A variety of experimental searches looking for interactions of ALPs with standard model particles have been proposed and carried out. They cover a wide range of ALP mass, from $10^{-22} \: \si{eV}$ to $10^{-2} \: \si{eV}$. Many of the searches look for ALP-photon coupling in strong magnetic fields. In contrast, the Cosmic Axion Spin Precession Experiments (CASPEr) looks at the ALP-gluon coupling generating nuclear electric dipole moments (EDM) and the gradient coupling with nuclear spin $I$. The Hamiltonians of these two interactions can be written as 
+\begin{align}
+H_\mathrm{EDM} = g_{\mathrm{d}} a \mathbf{E^*} \cdot \mathbf{I}/I\,; \\
+H_{\mathrm{aNN}} = g_{\mathrm{aNN}} \mathbf{\nabla} a \cdot \mathbf{I}\,,
+\end{align}
+\YZ{I used $H=\textbf{c} gaNN\nabla a I$}
+respectively, where $g_{\mathrm{d}}$ and $g_{\mathrm{aNN}}$ are the coupling strengths, \(a\) is the axion field, and $E^*$ is the effective electric field on the nucleus \cite{budker_proposal_2014}. CASPEr-electric searches for an EDM oscillating at the ALP Compton frequency. The oscillation makes the search easier compared to static EDM searches and the experiment has the potential to eventually reach the sensitivity sufficient for detection of a QCD axion \cite{budker_proposal_2014}. CASPEr-gradient is sensitive to an effective magnetic field produced by the gradient of the ALP field \cite{graham_new_2013,stadnik_searching_2015,kimball_overview_2018}.
+Both types of CASPEr experiments detect the precession of the nuclear spins in the sample driven by the torque associated with the oscillating ALP field. A resonance that signals the ALP occurs when the Larmor frequency of the spins is close to the ALP oscillation frequency. In this work, we analyze the experimental result from the CASPEr-gradient.
+
+There is a possibility that bosonic dark matter may be gravitationally bound to gravitating objects forming ''dark matter halos'', for example around the Earth or the Sun \cite{banerjee_relaxion_2020,banerjee_searching_2020}. A generic formation mechanism for such halos was discussed in \cite{budker_generic_2023}. Formation scenarios involving primordial bound populations and gravitational three-body capture have also been investigated for dark matter in the Solar System \cite{anderson_primordial_2020,giovanetti_orbital_2024}. Therefore, there is a sufficient reason to consider Earth-bound ALP halo. The background galactic dark matter density is $\rho_{\text{DM}} \sim 4 \times 10^{-42} \: \si{GeV^4}$ or $\sim \SI{0.4}{\GeV\cm^{-3}}$ \cite{tanabashi_review_2018,graham_new_2013}. The Earth-bound axion halo can result in an overdensity of local dark matter around the Earth, which significantly enhances the field amplitude of the ALP. 
+
+% at the exact ground state of motion (?no, some other ones), and the spatio-temporal characteristics of the field are assumed based on the model of a gravitationally bound solar ALP halo.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[scale = 0.38]{halo_plot.png}
+%     \caption{Configuration of the Earth bound ALP halo. Note that in the case when the halo is inside the Earth, we search for the tail of the density distribution. %\JE{one might wonder how you will detect the halo if it is smaler than the Earth; of course you will explain in the text, but might be worth mentioning that you are searching for the tail of the distribution here as well}
+%     }%
+%     \label{Fig:HaloConfig}%
+% \end{figure}
+
+% \begin{figure}[!ht]
+% \centering
+% \resizebox{.4\textwidth}{!}{%
+% \begin{circuitikz}
+% \tikzstyle{every node}=[font=\Huge]
+
+% % --- Draw coordinate grid ---
+% % --- Grid lines ---
+% \draw[step=1,gray!50,very thin] (-6,-6) grid (6,6);
+% % --- X-axis labels ---
+% \foreach \x in {-6,...,6} {
+%     \node[font=\Large, anchor=north] at (\x,-6) {\x};
+% }
+% % --- Y-axis labels ---
+% \foreach \y in {-6,...,6} {
+%     \node[font=\Large, anchor=east] at (-6,\y) {\y};
+% }
+% % --- End of Draw coordinate grid ---
+
+
+% % axion halo
+% % \shade[inner color={rgb,255:red,25; green,118; blue,210}!200, outer color=gray!70!white!0] 
+% %     (0,0) circle (6cm);
+% \draw [ color={rgb,255:red,217; green,217; blue,217}, line width=2pt ] (0,0) circle (4.5cm);
+% % earth
+% \draw [ color={rgb,255:red,25; green,118; blue,210} , line width=2pt ] (0,0) circle (5.25cm);
+
+% \draw [ color={rgb,255:red,107; green,107; blue,107}, line width=2pt, dashed] (-2.75,-5.5) -- (3.75,6.5);
+% \draw [line width=2pt, ->, >=Stealth] (2.75,6.25) .. controls (-0.5,7) and (6.5,2.75) .. (4,5.5) ;
+% \node [font=\Huge, color={rgb,255:red,25; green,118; blue,210}] at (0,5.8) {Earth};
+% \node [font=\Huge] at (-0.5,3) {Axion Halo};
+% \node [font=\Huge] at (1.75,-2) {$v_0 = \frac{\hbar}{m_\phi R_*}$};
+% \draw [line width=2pt, <->, >=Stealth] (0,-0.25) -- (4.5,-0.25)node[pos=0.6, fill={rgb,255:red,217; green,217; blue,217}]{$R_*$};
+% \draw [line width=2pt, <->, >=Stealth] (-5.25,-0.25) -- (0,-0.25)node[pos=0.6, fill={rgb,255:red,217; green,217; blue,217}]{$R_\text{ext}$};
+% % \draw [line width=1.1pt, ->, >=Stealth] (0,-0.25) -- (12.25,-0.25);
+% % \draw [line width=1.1pt, ->, >=Stealth] (0,-0.25) -- (0,15.25);
+% \end{circuitikz}
+% }%
+% \caption{Configuration of the Earth bound ALP halo. Note that in the case when the halo is inside the Earth, we search for the tail of the density distribution. \YZ{discard this figure?}}
+% \label{Fig:HaloConfig}
+% \end{figure}
+
+
+The configuration of the Earth-bound ALP halo model is shown in Fig.\,\ref{Fig:HaloConfig}. Ultralight ALPs considered here are waves with De Broglie wavelength
+\begin{equation}
+    \lambda_{\rm DB} = \frac{h}{m_\phi v_\phi}\,,
+\end{equation}
+where \(h\) is Plancks Constant, \(m_\phi\) is ALP mass, and \(v_\phi\) is ALP velocity. For ALPs to be gravitationally captured by Earth, \(v_\phi\lesssim v_{\rm esc}\) is required, where \(v_{\rm esc}\) is the Earth escape velocity.
+
+The real pseudoscalar ALP field is described by the nonrelativistic complex normalized wavefunction \(\Psi(\vec r,t)\) of ALP
+\begin{equation}
+    a(\vec r, t)=\sqrt{\frac{2N_\phi \hbar^3c}{m_\phi}} \Re{\Psi(\vec r,t)}\,, \label{eq:field-wavefunction}
+\end{equation}
+where \(N_\phi\) is the total number of ALPs, \(\hbar\) is the reduced Planck Constant, and \(c\) is the speed of light. In the nonrelativistic limit, ALP wavefunction for the Earth-bound system can be expanded in bound eigenstates
+\begin{equation}
+    \Psi(\mathbf r,t) =
+e^{-im_\phi c^2t/\hbar}
+\sum_{n\ell m}
+c_{n\ell m}
+e^{-iE_{n\ell}t/\hbar}
+\psi_{n\ell m}(\mathbf r)\,, \label{eq:eigenstate-expansion}
+\end{equation}
+where \(c_{n\ell m}\) is the normalized complex amplitude of the mode \((n,\ell, m)\), \(E_{n\ell}\) is the eigenenergy relative to a particle at rest at infinity ($E_{n\ell}<0$ for a bound state), and \(\psi_{n\ell m}(\mathbf r)\) is the spatial eigenfunction of ALP, obtained from solving the time independent Schrödinger equation in the Earth gravitational potential. Details will be discussed in Sec.~\ref{sec:axion_model}. 
+
+Since the exact configuration of ALP occupation among different energy levels is unknown, we consider several interesting and representative benchmark configurations: (i) all ALPs occupy the lowest \(1s\)-like ground state; (ii) all ALPs occupy a \(2p\)-like state; (iii) the ALP population is divided equally among a selected set of low-lying bound states; and (iv) sufficiently many states are populated that the halo can be approximated as a virialized classical ensemble with a truncated Maxwell–Boltzmann velocity distribution restricted to gravitationally bound velocities. For (ii), we consider both \(2p\), \(m=1\) state, and \(2p\), averaged \(m\) states. The \(m=1\) case corresponds to a rotating halo. 
+
+\begin{comment}
+    We also consider two limiting cases of ALP halo rotation for (ii): a stationary ALP halo with respect to distant stars, and a corotating ALP halo with the same rotation axis and velocity as that of the Earth self rotation. These cases bracket the possible relative motion between the halo and laboratory. The exact corotation is considered as a benchmark phenomenological model and to allow for the possibility that the bound ALP population acquired angular momentum correlated with the Earth’s rotation during its halo formation. 
+\end{comment}
+
+The linear rotation velocity of a terrestrial experimental setup depends on the latitude of its location. For a setup at Boston, $v_{\text{lab}} = 342 \: \si{m s^{-1}}$ and for that at Mainz (8.2354$\degree$\,E, 49.9915$\degree$\,N), it is $298 \: \si{m s^{-1}}$.
+%\YZ{Shall we give coordinates here? I added them. }
+
+%\DB{We stopped here and Vivian will add references!}
+
+In this work, we will discuss the theoretical model of the Earth bound ALP halo and the analysis of the experimental data utilizing CASPEr-electric.
+
+We find that there is (no?) axion surrounding Earth. Over the frequency range $xx-xx \: \si{MHz}$, the constraint on $|g_{\mathrm{aNN}}|$ is $|g_{\mathrm{aNN}}|<?$. \YZ{This can be moved to abstract.}
+
+This work lays the path to the discovery of dark matter in the solar system, potentially surrounding Earth. Through a detailed analysis of CASPEr-electric data, we have further pushed down the constraints on ALP couplings. This effort enhances our understanding of dark matter's local distribution, setting a promising direction for future dark matter detection endeavors.
+
+
+
+\section{Axion Halo Model}
+\label{sec:axion_model}
+In this work, we assume that the Earth-centered halo has formed. Since the gravitationally bound ALPs move much slower than the speed of light, we work in the non-relativistic limit. ALP self-interaction is considered negligible. Earth is approximated as a spherically symmetric object, with its radial density profile described by the Preliminary Reference Earth Model (PREM) \cite{DziewonskiAnderson1981PREM}. Figure \ref{Fig:PREM} shows the PREM Earth radial density profile $\rho_\oplus(r)$, and the corresponding gravitational acceleration $g(r)$. The gravitational potential at radius $r$ are calculated from the PREM density profile according to
+\begin{equation}
+    M_\oplus(r)
+    =
+    4\pi\int_0^r \rho_\oplus(r')\,r'^2\,dr'
+\end{equation}
+and
+\begin{equation}
+    \Phi_\oplus(r)
+    =
+    \begin{cases}
+    \displaystyle
+    -G\bigg[
+    \frac{M_\oplus(r)}{r}
+    +
+    4\pi\int_r^{R_\oplus}
+    \rho_\oplus(r')\,r'\,dr'
+    \bigg],
+    & r<R_\oplus,
+    \\[2ex]
+    \displaystyle
+    -\frac{GM_\oplus}{r},
+    & r\geq R_\oplus,
+    \end{cases}
+    \label{eq:PREM-potential}
+\end{equation}
+where the potential is defined such that
+$\Phi_\oplus(\infty)=0$, $G$ is the gravitational constant, and \(R_\oplus\) denotes the radius of the Earth. The top diagram of Fig.\,\ref{Fig:PREM-grav_potential-wavefunctions} demonstrates the corresponding gravitational potential. For the work below, we use this numerical Earth gravitational potential for all the calculation performed.
+
+\begin{figure}
+    \centering
+    \includegraphics[scale =1]{figures/PREM-density-acceleration.pdf}
+    \caption{Earth's density (top) and gravitational acceleration magnitude (bottom) as functions of radius according to PREM\,\cite{DziewonskiAnderson1981PREM}. The acceleration is calculated by the enclosed mass $M_\mathrm{enclosed}(r)$ as $g(r)=G M_\mathrm{enclosed}(r)/r^2$, with $g(0)=0$. The dashed curve shows the linear interior profile of a uniform-density sphere with the same total mass and radius as Earth.
+    }%
+    \label{Fig:PREM}%
+\end{figure}
+
+The upper bound of the ALP halo mass \(M_*\) is obtained through observational constraints, as assessed in \cite{banerjee_relaxion_2020,banerjee_searching_2020}, and used to determine the local overdensity of the Earth-bound ALP halo in different ALP population configurations. In particular, the total halo mass between the orbits of the LAGEOS satellite and the moon should be $M_{\rm enc}<M^{\rm max}_{\rm enc}=4 \times 10^{-9} M_{\oplus}$ \cite{Adler:2008EarthBoundDM}, with Fig.~\ref{fig:Earth-satellite-DM-moon} illustrating the situation. Since the fraction of halo mass enclosed between these orbits depends on the spatial distribution, this constraint translates into a population-dependent upper limit on \(M_{*,\rm max}\). The total halo mass is defined as
+\begin{equation}
+    M_* = \min [M_{*,\rm max}, 0.01M_{\oplus}(R_*/R_\oplus)^3]\,. \label{eq:upper halo mass}
+\end{equation}
+For the pure \(1s\) benchmark at \(m_\phi\simeq5\times10^{-9}\,\mathrm{eV}\), the corresponding upper limit is of order \(10^{-2}M_\oplus\).
+
+We adopt these observational upper limits as optimistic halo-mass benchmarks, and their saturation is not guaranteed by a formation mechanism. A complementary benchmark assumes that all Galactic ALPs incident on Earth's geometric cross section are captured and retained over its lifetime, yielding \(M_{\rm sweep}\sim10^{-10}M_\oplus\), for the adopted Galactic parameters. Actual accumulation depends on both capture efficiency and subsequent losses. In particular, the estimate based on the self-interaction-induced capture mechanism outlined in Ref.~\cite{budker_generic_2023} yields a mass far below these benchmarks. Therefore, realizing the larger benchmark masses would require more efficient accumulation or a pre-existing bound population. 
+
+For each benchmark considered below, the upper bound of the ALP halo mass is much smaller than Earth mass, so we neglect the gravitational potential generated by the ALP itself. 
+
+\begin{figure}
+    \centering
+    \includegraphics[scale =0.067]{Earth-satellite-DM-moon.png}
+    \caption{Total halo mass between the orbits of the LAGEOS satellite and the moon is constrained, to be consistent with the observations.}%
+    \label{fig:Earth-satellite-DM-moon}%
+\end{figure}
+
+
+
+\subsection{Bound-State Eigenmodes}
+In the nonrelativistic limit, the spatial wavefunctions of the ALP are obtained by solving the Schrödinger equation 
+\begin{equation}
+    \Bigg[-\frac{\hbar^2}{2m_\phi}\nabla^2 + m_\phi \Phi_{\oplus}(r) \Bigg] \psi_{n\ell m} = E_{n\ell}\psi_{n\ell m}\,. \label{eq:Schrodinger}
+\end{equation}
+For the spherically symmetric PREM potential, the spatial eigenfunction separates as
+\[
+\psi_{n\ell m}(\mathbf r) =
+R_{n\ell}(r)Y_\ell^m(\theta,\varphi)\,,
+\]
+where \(R_{n\ell}\) denotes the radial component and $Y_\ell^m$ denotes the angular solution. Defining the reduced radial wavefunction
+\[
+u_{n\ell}(r)=rR_{n\ell}(r)\,,
+\]
+the bound-state boundary conditions are
+\begin{equation}
+    u_{n\ell}(0)=0\,,
+    \qquad
+    u_{n\ell}(r\rightarrow\infty)=0\,.
+\end{equation}
+The radial and angular wavefunctions are normalized according to
+\begin{equation}
+    \int_0^\infty |u_{n\ell}(r)|^2\,dr=1\,,
+    \qquad
+    \int |Y_\ell^m(\theta,\varphi)|^2\,d\Omega=1\,,
+\end{equation}
+such that
+\begin{equation}
+    \int |\psi_{n\ell m}(\mathbf r)|^2\,d^3r=1\,.
+    \label{eq:wavefunction-normalization}
+\end{equation}
+Equation \eqref{eq:Schrodinger} is solved numerically using the PREM gravitational potential and the above boundary and normalization conditions. Figure \ref{Fig:PREM-grav_potential-wavefunctions} demonstrates the calculated reduced radial wavefunctions of the lowest seven states, with the mass $m_{\phi}$ corresponding to the ALP Compton frequency at \SI{1.348575}{\MHz} (where the experiment is sensitive).
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[scale =1]{figures/PREM-grav_potential-wavefunctions.pdf}
+%     \caption{\YZ{figure to be discarded}}%
+%     \label{Fig:PREM-grav_potential-wavefunctions}
+% \end{figure}
+
+\begin{figure*}
+    \centering
+    \includegraphics[scale =1]{figures/PREM-grav_potential-wavefunctions-eigenenergies-2by2-17cm.pdf}
+    \caption{Earth-bound axion gravitational potential and lowest-energy states. (a) Earth's gravitational potential $\Phi_\oplus$ versus radius, calculated from the PREM density profile and referenced to zero at infinity; the upper axis gives radius in kilometres. (b) Reduced radial wavefunctions $rR_{nl}(r)$ for the seven lowest eigenstates, obtained by solving the three-dimensional time-independent Schrödinger equation for an axion Compton frequency $\nu_a=\SI{1.348570}{\MHz}$. The states that the curves correspond to can be found in (c), the eigenenergies converted to the frequency or mass shifts.}%
+     \label{Fig:PREM-grav_potential-wavefunctions}
+\end{figure*}
+
+% \begin{figure*}
+%     \centering
+%     \includegraphics[scale =1]{figures/wavefunctions-eigenenergies-1by2-17cm.pdf}
+%     \caption{\YZ{figure to be discarded}}%
+%     % \label{Fig:PREM-grav_potential-wavefunctions}
+% \end{figure*}
+
+The quantum number \(\ell\) determines the magnitude of the orbital angular momentum, and \(m\) is its projection along the selected quantization axis \(\hat{\mathbf z}_q\). Since the PREM potential is spherically symmetric, \(E_{n\ell}\) is independent of \(m\). 
+
+
+\subsection{Laboratory-Frame Observable}
+The ALP-nucleon interaction probed by the experiment is determined by the spatial gradient of the ALP field in the detector rest frame. The halo eigenfunctions are defined in the Earth-centered inertial rest frame. In the non-relativistic limit, the gradient in the laboratory frame is 
+\begin{equation}
+    \boldsymbol{\nabla}_{\rm Lab}a
+    \simeq
+    \boldsymbol{\nabla}_{\rm E}a
+    +
+    \frac{\mathbf v_{\rm rel}}{c^2}
+    \partial_{t_{\rm E}}a\,,
+    \label{eq:gradient-boost-NR}
+\end{equation}
+where \(\mathbf v_{\rm rel}\) is the laboratory velocity relative to the Earth-centered rest frame, subscript \(E\) specifies the Earth-centered inertial frame, and subscript \(\rm Lab\) labels the lab frame rotating with the Earth self-rotation. There may be tiny residual interaction between the halo and the Earth, which leads to the intrinsic rotation of the halo. Any halo rotation can be described equivalently with a different value of \(\mathbf v_{\rm rel}\).
+
+CASPEr-gradient is sensitive to the component of the laboratory-frame ALP gradient perpendicular to the bias field \(\mathbf B_0\). The bias field in the experiment is oriented along the local radial direction, \(\hat{\mathbf B}_0=\hat{\mathbf r}_{\rm Lab}\), so we are only sensitive to the transverse angular gradient \(\boldsymbol{\nabla}_{\rm ang}a\). For an eigenfunction \(\psi_{n\ell m}=R_{n\ell}(r)Y_\ell^m(\theta,\varphi)\), its gradient is
+\begin{equation}
+\begin{split}
+\boldsymbol{\nabla}\psi_{n\ell m}
+    ={}&
+    \hat{\mathbf r}
+    \frac{dR_{n\ell}}{dr}Y_\ell^m
+    +
+    \hat{\boldsymbol{\theta}}
+    \frac{R_{n\ell}}{r}
+    \frac{\partial Y_\ell^m}{\partial\theta}
+    \\
+    &+
+    \hat{\boldsymbol{\varphi}}
+    \frac{R_{n\ell}}{r\sin\theta}
+    \frac{\partial Y_\ell^m}{\partial\varphi}\,.
+    \label{eq:eigenstate-gradient}
+\end{split}
+\end{equation}
+The radial contribution
+\(\hat{\mathbf r}(dR_{n\ell}/dr)Y_\ell^m\) is parallel to the bias field and does not contribute to the signal.
+
+A bound mode \((n,\ell,m)\) oscillates at
+\begin{equation}
+    \nu_{n\ell} = \frac{m_\phi c^2+E_{n\ell}}{h}\,.
+    \label{eq:bound_mode_frequency}
+\end{equation}
+Resonant spin precession occurs when \(\nu_{n\ell}\) lies within the measured Larmor-frequency range. 
+
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.3\textwidth]{figures/EH_ALP-state_amplitude-7states.png}
+%     \caption{Eigenenergies of the lowest 7 eigenstates derived from the TISE assuming an \SI{1.348575}{\MHz} axion Compton frequency.\YZ{figure to be discarded}}%
+%     \label{Fig:eigenenergies}%
+% \end{figure}
+
+% \begin{figure*}
+%     \centering
+%     \includegraphics[scale=1]{figures/EH_ALP-state_amplitude-and-radial_wavefunctions-7states.png}
+%     \caption{One more sample}%
+%     % \label{Fig:eigenenergies}%
+% \end{figure*}
+
+At the ALP mass probed in this work, the detector response is dominated by a small number of discrete bound modes with appreciable wavefunction gradients at the Earth’s surface. Therefore, we present empirical results for selected low-lying eigenstates and include a truncated virialized distribution only as a phenomenological comparison.
+
+\subsection{Benchmark Population Models}
+The population of Earth-bound ALP states depends on the formation history and the subsequent evolution. Therefore, we consider several benchmark population models that allow us to study how the spatial distribution and the experimental signal depend on the occupied states.
+
+For the benchmarks below, we define the halo radius $R_{90}$ as the radius of the Earth-centered halo containing $90\%$ of the total bound ALP mass. The local overdensity of the Earth-bound ALP halo is characterized by the spatial distribution of the population and the total halo mass. The halo mass normalization is chosen according to the benchmarks discussed above. Local overdensity plots can be found in the Appendix~\ref{app:Overdensity}.
+
+The numerical gradient of the ALP fields in each benchmark below is shown in Fig.\,\ref{Fig:PREM-benchmark_gradient}. This gives the theoretical input to the data analysis of the experiment and is proportional to the Rabi frequency. Details are explained in Sec.~\ref{sec:data_analysis}.
+
+\begin{figure}
+    \centering
+    \includegraphics[scale =1]{PREM-benchmark-gradient-profiles-capped.pdf}
+    \caption{}%
+    \label{Fig:PREM-benchmark_gradient}
+\end{figure}
+\subsubsection{Pure \(1s\) Population}
+In this benchmark, we consider all ALPs occupying the ground state. Motivated by the self-interaction-induced capture mechanism of Ref.~\cite{budker_generic_2023}, we consider the pure $1s$ benchmark as an idealized limiting case in which 
+captured ALPs efficiently relax into the gravitational ground state. Whether this limit can be realized for Earth remains
+to be established.
+
+The ALP field of this single-mode \(1s\) state configuration is
+\begin{equation}
+    a_{1s}(\mathbf r,t) =
+    \sqrt{\frac{2N_\phi\hbar^3c}{m_\phi}}\,
+    \frac{R_{10}(r)}{\sqrt{4\pi}}
+    \cos(2\pi\nu_{1s}t-\vartheta)\,,
+    \label{eq:benchmark-1s-field}
+\end{equation}
+where \(R_{10}(r)\) is the real part of the radial wavefunction of the ground state, \(1/\sqrt{4\pi}\) comes from the normalized spherical harmonic for ground state, and \(\nu_{1s}\) is defined following Eq.~\ref{eq:bound_mode_frequency}.
+
+At the ALP Compton frequency probed by the experiment, around $\SI{1.35}{\MHz}$, the $1s$ halo has a radius $$R_{90}\simeq\SI{4.56e3}{\km}\simeq0.716R_\oplus\,.$$
+
+The intrinsic spatial gradient of this state is purely
+radial. Therefore, it does not directly drive transverse
+spin precession for the radial bias field used in the
+experiment. A transverse gradient arises from the relative laboratory motion as indicated in Eq.~\ref{eq:gradient-boost-NR}.
+
+In the ideal static gravitational potential, there is only one state that is populated and the coherence time of the oscillation given by Eq.\,\eqref{eq:bound_mode_frequency} is infinite. The finite observation time and the spin-relaxation time of the detector determine the experimental response.
+
+\subsubsection{Pure \(2p,m\) Population}
+Self-interaction-induced capture may populate excited states if subsequent relaxation is incomplete \cite{budker_generic_2023}. In this case, these states may remain occupied on the relevant time scales. \DB{Is it possible to point to a reference where this would be discussed?} We consider an idealized case of population confined to the $2p$ multiplet to isolate the contribution of the lowest bound states with nonzero orbital angular momentum. Equal incoherent occupation of its three magnetic substates is assumed for simplicity, to give a population with no preferred orientation.
+
+Interactions with rotating terrestrial matter could in principle transfer angular momentum to the bound ALP
+population and favor co-rotating modes. Establishing this mechanism requires a calculation of the relevant transition rates and would generally imply unequal occupation of the magnetic substates.
+
+The ALP field of this benchmark is
+\begin{equation}
+\begin{split}
+a_{2p}(\mathbf r,t)
+={}&
+\sqrt{\frac{2N_\phi\hbar^3c}{m_\phi}}\,
+\frac{R_{21}(r)}{\sqrt{4\pi}}
+\Bigg[
+\cos\theta\,
+\cos(2\pi\nu_{2p}t-\vartheta_0)
+\\
+&+\frac{\sin\theta}{\sqrt{2}}
+\Big\{
+\cos(2\pi\nu_{2p}t+\varphi-\vartheta_{-1})
+\\
+&\hspace{3.5em}
+-\cos(2\pi\nu_{2p}t-\varphi-\vartheta_{+1})
+\Big\}
+\Bigg]\,.
+\end{split}
+\label{eq:benchmark-2p-field}
+\end{equation}
+Here \(R_{21}\) is the real part of the radial wavefunction of the \(2p\) state,  \((\theta, \varphi)\) labels the spatial angles, and the three initial phases \(\vartheta_m\), with \(m = \pm 1, 0\), are independently distributed over \([0,2\pi)\) such that
+$$\left\langle e^{i(\vartheta_m-\vartheta_{m'})}\right\rangle
+=\delta_{mm'}\,.$$
+The numerical factors \(\dfrac{1}{\sqrt{4\pi}}\) and \(\dfrac{1}{\sqrt2}\) involve the normalized spherical harmonics computed with each mode containing \(N_\phi/3\) ALPs.
+
+At the ALP Compton frequency probed by the experiment,
+\SI{1.35}{\MHz}, the incoherent, $m$-averaged $2p$
+halo has a radius
+$$R_{90}\simeq\SI{5.90e3}{\km}\simeq0.926R_\oplus\,.$$
+
+The intrinsic angular-gradient contribution to the signal can be computed following Eq.\,\eqref{eq:eigenstate-gradient}. In particular, in the Earth-centered inertial frame, 
+\begin{equation}
+\sqrt{\left\langle
+\left|\boldsymbol{\nabla}_{\rm ang}a_{2p}\right|^2
+\right\rangle_{\vartheta}}
+=
+\sqrt{\frac{N_\phi\hbar^3c}{m_\phi}\,
+\mathcal G_{{\rm ang},2p}(r)}\,,
+\label{eq:benchmark-2p-averaged-gradient}
+\end{equation}
+where
+\begin{equation}
+\mathcal G_{{\rm ang},2p}(r)
+=
+\frac{1}{3}
+\sum_{m=-1}^{1}
+\left|
+\boldsymbol{\nabla}_{\rm ang}\psi_{21m}
+\right|^2
+=
+\frac{|R_{21}(r)|^2}{2\pi r^2}\,.
+\label{eq:benchmark-2p-angular-gradient}
+\end{equation}
+The average is taken over the independent random phases
+of the three equally occupied magnetic substates. The corresponding squared Rabi frequency is directly proportional to the quantity in Eq.\,\eqref{eq:benchmark-2p-averaged-gradient}. The full laboratory frame gradient also includes the relative laboratory motion term as indicated in Eq.\,\eqref{eq:gradient-boost-NR}.
+
+Since the three magnetic substates are degenerate in
+the spherical PREM potential, their occupation does
+not introduce an intrinsic frequency spread. Similar to the ground-state benchmark, the ideal field has a single frequency in the Earth-centered frame, which gives an unbound intrinsic coherence time.
+
+
+\subsubsection{Incoherent Equal Occupation of Selected Levels}
+Capture may populate several gravitationally bound states whose populations persist if subsequent relaxation is inefficient \cite{budker_generic_2023}. To represent this possibility, we consider an incoherent mixture of first few levels. Due to the absence of the halo formation history, we assume equal occupation of the individual $(n,\ell,m)$ modes as an idealization of capture at comparable rates. The incoherent occupation is motivated by the accumulation through many statistically independent capture events, which samples uncorrelated phases of the incident ALPs. We assume that capture and subsequent evolution do not establish persistent phase correlations between distinct bound modes.
+
+We restrict this benchmark to the first few levels whose modes have appreciable transverse laboratory-frame ALP gradients at Earth's surface, as described by the numerical gradient profiles. We consider equal incoherent occupation of all magnetic substates of the ten lowest-energy levels in the PREM potential, comprising $1s$, $2p$, $2s$, $3d$, $3p$, $4f$, $3s$, $4d$, $4p$, and $5g$. This gives 38 individual $(n,\ell,m)$ modes and an ensemble-averaged population with no preferred orientation (or any other polarization moments of nonzero rank).
+
+The upper occupied level is a benchmark assumption, and we assess this truncation by extending the population to the lowest 21 and 40 levels. If we consider a fixed total halo mass, for instance $M_{\rm sweep}$, the corresponding root-mean-square transverse laboratory-frame gradients at Earth's surface are approximately $0.8$ and $0.6$ times the ten-level value,
+respectively. When each population is normalized to its own halo-mass upper bound, for instance considering the upper mass constraint $M_*$ as described in \eqref{eq:upper halo mass}, these ratios become approximately $0.3$
+and $0.2$.
+
+With each magnetic mode containing \(N_\phi/38\) ALPs, the ALP field becomes
+\begin{equation}
+\begin{split}
+a_{\mathcal S_{10}}(\mathbf r,t)
+={}&
+\sqrt{\frac{2N_\phi\hbar^3c}{38m_\phi}}\,
+\operatorname{Re}\!\Biggl[
+\sum_{(n,\ell)\in\mathcal S_{10}}
+\sum_{m=-\ell}^{\ell}
+R_{n\ell}(r)Y_\ell^m(\theta,\varphi)
+\\
+&\qquad\qquad\qquad\qquad\qquad\qquad
+e^{-i2\pi\nu_{n\ell}t+i\vartheta_{n\ell m}}
+\Biggr]\,.
+\end{split}
+\end{equation}
+Here \(\mathcal S_{10}=\{(1,0),(2,1),(2,0),(3,2),(3,1),(4,3),(3,0),(4,2),(4,1),(5,4)\}\). $R_{n\ell}(r)$ is the normalized radial eigenfunctions, and \(Y_\ell^m(\theta,\varphi)\) denotes the spherical harmonics. The initial phases \(\vartheta_{n\ell m}\) are independently  distributed such that
+\begin{equation}
+\left\langle
+e^{i(\vartheta_{n\ell m}-\vartheta_{n'\ell'm'})}
+\right\rangle
+=
+\delta_{nn'}\delta_{\ell\ell'}\delta_{mm'}\,.
+\end{equation}
+
+The halo radius \(R_{90}\) contains 90\% of the total ensemble-averaged halo mass\YZ{call it $R_{\SI{90}{\%}}$?} \DB{I thing $R_{90}$ is OK}, including all seven levels. At an ALP Compton frequency of \SI{1.35}{\MHz}, equal incoherent occupation of all magnetic substates of the seven lowest-energy levels gives a halo radius 
+\begin{equation}
+R_{90}\simeq 1.12\times10^4\,\textrm{km}
+\simeq1.76R_\oplus\,.
+\end{equation}
+
+The intrinsic angular-gradient contribution to the signal can be written as 
+\begin{equation}
+    \left\langle
+\left|\boldsymbol{\nabla}_{\rm ang}a_{\mathcal S_{10}}\right|^2
+\right\rangle_{\vartheta}
+=
+\frac{N_\phi\hbar^3c}{m_\phi}\,
+\mathcal G_{\rm ang}(r)\,,
+\label{eq:case3_averaged_gradient}
+\end{equation}
+where
+\begin{equation}
+    \begin{aligned}
+    \mathcal G_{\rm ang}(r)&=\frac{1}{38}
+    \sum_{(n,\ell)\in\mathcal S_{10}}
+    \sum_{m=-\ell}^{\ell}
+    \left|\boldsymbol{\nabla}_{\rm ang}\psi_{n\ell m}\right|^2\\
+    &= \frac{1}{38}
+    \sum_{(n,\ell)\in\mathcal S_{10}}\frac{\ell(\ell+1)(2\ell+1)}{4\pi r^2}
+|R_{n\ell}(r)|^2\,.
+\end{aligned}
+\end{equation}
+The average here is taken over the independent random phases.
+
+Since the selected $(n,\ell)$ levels have different energies in the PREM potential, their occupation introduces a frequency spread. At the ALP Compton frequency \SI{1.35}{\MHz}, the lowest and the highest of the ten levels are separated by $E_{5g}-E_{1s}\simeq\SI{3.48e-18}{\eV}$,
+which corresponds to a frequency span $\Delta\nu_{\rm span}\simeq\SI{0.84}{\milli\Hz}$ and to a time
+\begin{equation}
+\tau_{\rm span}
+\equiv
+\frac{1}{\Delta\nu_{\rm span}}
+=
+\frac{h}{E_{\max}-E_{\min}}\,
+\simeq 1.19\times10^3\,\mathrm{s}
+\simeq 19.8\,\mathrm{min}\,.
+\end{equation}
+The gradient envelope can vary through interference between the discrete modes, while each mode remains monochromatic in the ideal static potential.
+
+
+
+\subsubsection{Truncated Virialized Distribution}
+A truncated Boltzmann distribution can be adopted as a phenomenological model for a virialized Earth-bound ALP halo. However, at the ALP Compton frequency probed in this work, the experimental signal is dominated by a small number of discrete bound modes with appreciable gradients at Earth's surface. Therefore, a virialized Earth-bound ALP halo is not justified using a smooth classical distribution for describing these contributions.
+
+This description may become appropriate at larger ALP masses, where more bound modes have appreciable support within Earth, provided that the formation and relaxation processes populate a sufficiently broad range of levels.
+
+%\VG{do we want to include a section of temporal modulation here?}
+
+\begin{comment}
+In this work, we assume that the Earth-centered halo has formed and that the 
+% the formation of Earth-bound ALP halo is possible and for simplicity the center of the halo coincides with the center of the Earth. The 
+spatiotemporal characteristics of the ALP field $\phi(r,t)$ are as described in Refs.\,\cite{banerjee_relaxion_2020, banerjee_searching_2020}. We start with a uniform density distribution of the Earth to obtain the anayltic formula, we then move to a more realistic model of the Earth density with numerical results in ref.\ref{} in data analysis. 
+
+\subsection{General properties of the halo}
+As the ALP halo is gravitationally bound to Earth, the halo assumes an equilibrium between the repulsive gradient energy $U_{\text{grad}}$ \cite{banerjee_searching_2020} and the attractive gravitational energy $U_{\text{grav}}$:
+\begin{align}
+    U_{\text{grad}} &= \int (\nabla \phi)^2 d^3r
+    \sim \dfrac{M_*}{R_*^2 m_\phi^2}\,; \\
+    U_{\text{grav}} &= \begin{cases}
+\dfrac{GM_{\text{ext}}M_*}{R_*} &\text{for $R_* > R_{\rm{ext}}$}\\
+\dfrac{G M_{\text{ext}} M_{*} R_{*}^2}{2R_{\text{ext}}^3} - \dfrac{3G M_{\text{ext}} M_{*}}{2R_{\text{ext}}} &\text{for $R_* < R_{\text{ext}}$}
+\end{cases}\,,
+\end{align}
+where $r$ is the distance from the center of the Earth, $M_*$ is the mass of the halo, $R_{\text{ext}}$ is the radius of the Earth, and $G$ is the gravitational constant. $M_*$ is assumed to be smaller than the mass of the external host (the Earth) $M_{\text{ext}}$ that is enclosed within the halo radius $R_*$, and is constrained by astrophysical observations \cite{banerjee_relaxion_2020}. 
+
+The halo radius $R_*$ for $R_*>R_{\rm ext}$ is given by the expression \cite{banerjee_relaxion_2020}
+\begin{align}
+    R_* = \frac{2 \hbar^2}{GM_{\rm ext}m_\phi^2} \approx \dfrac{\hbar}{c} \frac{M_{\rm pl}^2}{m_\phi^2} \dfrac{1}{M_{\rm ext}}\: , \label{eq:R*>}
+\end{align}
+and for $R_* < R_{\text{ext}}$, 
+\begin{align}
+    R_* = \left(\dfrac{3\hbar^2 R_{\text{ext}}^3}{2 G M_{\text{ext}} m_\phi^2}\right) ^{1/4} \approx \left(\frac{M_{\text{pl}}^2}{\hbar c m_{\phi}^2} \dfrac{R_{\text{ext}}^3}{M_{\text{ext}}}\right)^{1/4}, \label{eq:R*<}
+\end{align}
+where $M_{\rm pl}$ is the Planck mass. 
+
+In the following, we discuss the unique properties of each halo configuration.
+
+\subsection{Virialized Halo}
+The general properties for the Earth-virialized halo are similar after proper rescaling to those of the galactic-bound dark matter halo. We have the ALP field as described in Eq.\;\ref{eq:virialized_field}. The viral velocity of ALPs for $R_*>R_{\rm ext}$ under gravity can be calculated as \cite{banerjee_relaxion_2020,banerjee_searching_2020}
+\begin{align}
+    v_{*} = \sqrt{\dfrac{GM_{\rm ext}}{R_*}} = \dfrac{\hbar}{m_\phi R_*} \:,
+\end{align}
+\VG{Please check eq.11 is at Earth surface, if verified please mention it} \VG{No, this is the dispersion velocity of the ALP particle at halo radius $R_*$}
+which is the dispersion velocity $v_0$ in Eq.\,\ref{eq:v0}. Same expression can be calculated for $R_*<R_{\rm ext}$. This suggests the self-consistency of the model, since the dispersion velocity $v_0$ is defined such that it gives the typical kinetic energy in the bound halo. 
+
+The density distribution of the virialized ALP halo determines the local over-density of the dark matter, as can be seen from Fig.\,\ref{Fig:virialized_density}. The ALP field density is given as the isothermal halo density,
+determined by integrating over the velocity in the Maxwell-Boltzman distribution. The virialized density distribution is
+
+\begin{align}
+    \rho(r) =
+\begin{cases}
+\displaystyle \rho_c \, \exp\!\left[\frac{2R_*}{r} \right], & \text{if } r > R_{\rm ext}, \\
+\displaystyle \rho_c \, \exp\!\left[ \frac{3R_{\rm ext}^2}{R_*^2}-\frac{r^{2}}{R_*^{2}} \right], & \text{if } r < R_{\rm ext},
+\end{cases}
+\end{align}
+\
+where $\rho_c$ is derived from the maximum Earth ALP halo mass permitted by gravitational constraints, as assessed in \cite{banerjee_relaxion_2020,banerjee_searching_2020}. Note that in Fig.\,\ref{Fig:virialized_density}, the point where the density of the center of the halo (dashed line) diverges from the density at the Earth surface (solid line) represents $R_* = R_{\rm Earth}$. 
+
+\begin{figure}
+    \centering
+    \includegraphics[scale =0.24]{virialized_density.png}
+    \caption{Density distribution of Earth-bound virialized ALP halo. The solid line indicates the density at the Earth surface, whereas the dashed line represents the density at the center of the halo. \VG{write numerical result in parallel}}%
+    \label{Fig:virialized_density}%
+\end{figure}
+
+The ALP field oscillates at $\omega_\phi$ with a coherence time
+
+\begin{align}
+    \tau_\phi = \dfrac{\hbar}{m_\phi v_*^2} &= \begin{cases}
+\dfrac{2\hbar^3}{G^2 M_{\text{ext}}^2 m_\phi^3}  &\text{for $R_* > R_{\text{ext}}$}\,;\\
+\dfrac{R_{\text{ext}}^{3/2}}{\sqrt{6GM_{\text{ext}}}} &\text{for $R_* < R_{\text{ext}}$}\,.
+\end{cases}
+\end{align}
+Note that when the halo radius is smaller than the Earth radius, the coherence time is a constant ($\approx$329\,s) independent of the ALP mass. 
+
+\subsection{Pure Ground State Halo}
+The axion field $\phi$ can be found by solving the relevant Klein-Gordon equation, which turns into the Schrodinger equation for Hydrogen atom (details see Appendix A and \cite{banerjee_relaxion_2020,banerjee_searching_2020}). The field equation is described as follows. 
+
+For $r \gg R_{\text{ext}}$, we approximate the ALP field with a decaying exponential as a function of radius, and for $r \ll R_{\text{ext}}$, we approximate it as a Gaussian \cite{banerjee_relaxion_2020,banerjee_searching_2020}. We can write the ALP field as
+\begin{align}
+&    \phi(r, t) \label{Eq:phidistribution}\\= &\begin{cases}
+\phi_0 \cos{\left[(\omega_{\phi} t)  + \theta(r,t)\right]} \exp{\left(\dfrac{-r}{R_*}\right)}
+&\text{for $r>R_{\rm{ext}}$} \\
+\phi_0' \cos{\left[(\omega_{\phi} t) + \theta(r,t)\right]} \exp{\left(\dfrac{-r^2}{2R_*^2}\right)} &\text{for $r<R_{\rm{ext}}$}
+\end{cases}  \,,\nonumber 
+\end{align}
+where $\theta(r, t)$ is a phase factor that varies on the spatio-temporal scales given by the coherence length and coherence time of the ALP field. Note that the halo radius $R_*$ is a function of the ALP mass $m_{\phi}$ and the field distribution described by Eq.\,\eqref{Eq:phidistribution} is different for different ALP masses.
+% or $r>R_{\rm ext}$, we approximate the distribution as exponential decay. Then we take the interpolation between the two regime at the surface of the Earth. This interpolated result is the resultant distribution for each $m_\phi$ (and therefore $R_*$).
+% \JE{potentially a little more complicated than this: in \cite{banerjee_relaxion_2020} we took the Gaussian approximation when $r<R_{\rm ext}$ and the exponential when $r>R_{\rm ext}$, meaning that a given point in $m_\phi$ (and therefore $R_\star$) one might need to be interpolated between the two regimes. Is this what you do as well, or is Eq. (10) what you use throughout?}
+
+\VG{I'm wondering if we still need spatial derivative here}
+
+
+% \begin{align}
+%     \nabla_r \phi(\vec{r},t) &= -\dfrac{m_\phi \vec{v_{*}}}{\hbar} \phi(\vec{r},t) = -\dfrac{\phi(\vec{r},t)}{R_*} \hat{r} \, ; \label{eq:field_gradient_r}\\
+%     \nabla_\perp \phi(\vec{r},t) &= \dfrac{m_\phi \vec{v_{rel}}}{\hbar} \phi'_0 \sin{\left[(\omega_{\phi} t) - \vec{k} \cdot \vec{r} + \theta(r,t)\right]}\,, \label{eq:field_gradient_perp}
+% \end{align}
+
+% % \DB{We are worried about the signs in these equations; there may be some minus signs!}
+% where $\vec{v_{ \rm rel}} = \dfrac{\hbar \vec{k}}{m_{\phi}}$ is the De Broglie velocity, defined as the relative velocity of the experimental setup and the halo. 
+
+
+The density distribution of the ground state ALP halo can be seen from Fig.\,\ref{Fig:groundstate_density}. For the case of $R_* < R_{\text{ext}}$, the ALP field amplitude at the Earth radius is suppressed by $\exp{(-R_{\rm ext}/R_*)}$ with $R_*$ described in Eq.\,\ref{eq:R*<}.
+
+%The density distribution for ALPs with a Compton frequency of $1.34856 \times 10^6 \: \si{Hz}$ is shown in Fig.\,\ref{Fig:densityr}. 
+
+\begin{figure}
+    \centering
+    \includegraphics[scale =0.9]{MaxDensity_EH.pdf}
+    \caption{Density Distribution of ground state Earth-bound ALP halo. The solid line indicates the density at the Earth surface, whereas the dashed line represents the density at the center of the halo. The density value $\rho_\star$ is derived from the maximum Earth ALP halo mass permitted by gravitational constraints, as assessed in \cite{banerjee_relaxion_2020,banerjee_searching_2020}.}%
+    \label{Fig:groundstate_density}%
+\end{figure}
+
+
+%\begin{figure}
+ %   \centering
+  %  \includegraphics[scale =0.42]{halodensity_big.png}
+   % \caption{Density Distribution of Earth-bound ALP Halo with $R_* > R_{\text{ext}}$}%
+    %\label{Fig:densitybig}%
+%\end{figure}
+
+%\begin{figure}
+    %\centering
+    %\includegraphics[scale = 0.42]{densityrscan0.png}
+    %\caption{Density Distribution at Compton frequency of $1.34856 \times 10^6\: \si{Hz}$, ALP mass $m_\phi = 5.5698 \times 10^{-9}$ eV \JE{the vertical axis makes me uncomfortable, as it appears to not be changing...}}%
+    %\label{Fig:densityr}%
+%\end{figure}
+
+In this configuration, we have a fully coherent state and a diverging coherence time (derivations in Appendix A).
+
+\subsection{Spectral Lineshape Analysis}\label{sec:lineshape}
+Given the large coherence time in both configurations, we employ a single-bin analysis without tracking the detailed spectral lineshape. We will leave the details of the spectral signatures for future analysis.
+\end{comment}
+
+\begin{comment}    
+In the following analysis, we discuss the relevant spectral lineshape for the virialized halo and the effective spectral lineshape needed to be used in pure ground-state halo. We can consider three scenarios regarding the ALP-halo rotation. The first scenario is when the ALP halo does not rotate with respect to distant stars and is stationary relative to the Earth's center of mass. The second scenario is when the ALP halo rotates with the Earth, resulting in zero relative velocity between the Earth and the halo. The third scenario is when the halo rotates at a different speed but with the same rotation axis as that of the Earth rotation. Note that the third scenario is the general case, with the other two being limiting cases of the general one. Below we refer to them as the first, second, or third scenario. 
+For simplicity, we do not consider cases where the halo rotates around a different axis than Earth's.
+% Since the linewidths of all scenarios of the lineshapes are less than the bin width of the data we collected, we are insensitive to the distortion of the lineshape in the above scenarios. 
+% look at this later? 
+
+
+The spectral lineshape of the ALP-halo signal expected in an experiment such as CASPEr can be derived following the method for deriving the 
+galactic-halo lineshape\,\cite{gramolin_spectral_2022}.
+
+ \subsubsection{Virialized Halo}
+With the assumption that, similar to the galactic halo, the Earth ALP halo has a Maxwell-Boltzmann distribution with a characteristic dispersion velocity $v_0$ Eq.\,\eqref{eq:v0}, we discuss both the EDM and gradient lineshape in the following. 
+
+The EDM coupling for the first scenario would be of the same form as Ref.\,\cite{gramolin_spectral_2022} due to the similar derivation procedure but different values used in $v_0$ and $v_{\rm lab}$.
+
+\begin{align}
+    \lambda(\nu)
+    &= \dfrac{2c^2}{\sqrt{\pi}v_0v_{\rm lab}\nu_\phi} e^{-\dfrac{\beta^2v_0^2}{4v_{\rm lab}^2}-\dfrac{v_{\rm lab}^2}{v_0^2}}\sinh{\beta} \label{Eq.lineshape} \:,
+\end{align}
+where 
+\begin{align}
+    \beta &= \dfrac{2cv_{\rm lab}}{v_0^2}\sqrt{2
+    (\nu/\nu_\phi - 1)}\:;\\
+    \nu_a &= m_{\phi}c^2/h\:.
+\end{align}
+
+For the second scenario, we take the limit of $v_{\rm lab}$ approaching 0 for Eq.\,\ref{Eq.lineshape}.
+
+\begin{align}
+    \lim_{v_{\rm lab} \to 0}\lambda(\nu)= \dfrac{4c^3\sqrt{2(\nu/\nu_\phi - 1)}}{\sqrt{\pi}v_0^3\nu_\phi} e^{\dfrac{-2c^2(\nu/\nu_\phi - 1)}{v_0^2}}\:.
+\end{align}
+
+The third scenario would be of the same equation as Eq.\,\ref{Eq.lineshape} but treating $v_{\rm lab}$ as a variable, since the rotating halo results in a different relative velocity between the Earth and the halo.
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.49]{coordinate_virialized.pdf}
+    \caption{The coordinate system used for both halo configurations. The following vectors are shown: $v_{\rm lab} = (0,0,v_{\rm lab})$ is the laboratory velocity that is defined in the same direction as the Earth self-rotation, $v = (v\sin{\theta}\cos{\phi}, v \sin{\theta} \sin{\phi}, v\cos{\theta})$ is the velocity of an individual ALP in Earth rest frame, and $\hat{n} = (1,0,0)$ is the unit vector directed along the external static magnetic field $B_0$, which is perpendicular to the Earth's surface, so it is also in the radial direction $\hat{r}$.}
+    \label{fig:coordinate_virialized}
+\end{figure}
+
+Similarly, we obtained the same formula of the gradient coupling as Ref.\,\cite{gramolin_spectral_2022} but with the corresponding values of $v_0$ and $v_{\rm lab}$ specific to Earth-bound halo. $\lambda_{\parallel}$ is the spectral lineshape in the direction of the leading magnetic field $\overrightarrow{B_0}$ (radial direction), and $\lambda_{\bot}$ is the spectral lineshape perpendicular to the direction of the leading magnetic field.
+
+\begin{multline}
+\lambda_{\parallel} = \lambda(\nu)\frac{4c^2}{v_0^2+2v_{\rm lab}^2\cos^2\alpha} \frac{\nu-\nu_\phi}{\nu_\phi}\\
+\times [\cos^2\alpha - \frac{1}{\beta}(\coth \beta - \frac{1}{\beta})(2-3\sin^2\alpha)] \label{Eq.lineshape_parallel}\:;
+\end{multline}
+\begin{multline}
+    \lambda_{\bot} = \lambda(\nu)\frac{2c^2}{v_0^2+v_{\rm lab}^2\sin^2\alpha} \frac{\nu-\nu_\phi}{\nu_\phi}\\
+    \times [\sin^2\alpha + \frac{1}{\beta}(\coth \beta - \frac{1}{\beta})(2-3\sin^2\alpha)] \label{Eq.lineshape_perp} \:,
+\end{multline}
+where $\alpha$ is the angle between the leading magnetic field and $v_{\rm lab}$, which is 90$\degree$ as shown in Fig.\:\ref{fig:coordinate_virialized}.
+
+For the second scenario, we take the limit of $v_{\rm lab}$ approaching 0 for Eq.\,\ref{Eq.lineshape_parallel} and Eq.\,\ref{Eq.lineshape_perp}, we obtained
+
+\begin{align}
+    \lambda_{\parallel} = \lambda_{\bot} = \lambda(\nu)\frac{4c^2(\nu - \nu_\phi)}{3v_0^2\nu_\phi}\:.
+\end{align}
+
+We obtained identical parallel and perpendicular components relative to the leading magnetic field because, in this scenario, there is no relative velocity between the Earth and the halo. As a result, the random directions are equally likely to be distributed between the parallel and perpendicular components, as detected on Earth.
+
+The third scenario would be treating $v_{\rm lab}$ as a variable in Eq.\,\ref{Eq.lineshape_parallel} and Eq.\,\ref{Eq.lineshape_perp}.
+
+
+\subsubsection{Pure Ground State Halo}
+Given that we have all ALPs in the ground state, the Earth ALP halo no longer follows the Maxwell-Boltzmann distribution. And the power spectrum would possess delta function at energy $E = m_{\phi}-\omega_{100}$ for the bound state, where $\omega_{100} = \dfrac{m_{\phi}\alpha^2}{2}$, with $\alpha = GMm$ being the fine structure constant used in gravitationally bound ALP halo. More details of the derivation can be found in Appendix.
+
+Therefore, since we have a perfectly coherent state, both the EDM and the gradient couplings used in data analysis will be completely determined by the "effective lineshape" of the experiments, i.e. the sensitivities. And the coherence time will also be the "effective coherece time" in the experiment.
+
+Note that the sensitivities for the gradient coupling are also determined by the spatial components of the ALP-field gradient in Eq.\,\ref{eq:field_gradient_r} and Eq.\,\ref{eq:field_gradient_perp}. 
+ 
+We can write down the average values of the radial and tangential velocity components:
+\begin{align}
+    v_{r} &= v_{\parallel} = \vec{v_*} \cdot \hat{n}\,; \\
+    v_{\perp} &= \vec{v_{\rm rel}} \cdot \hat{n} \label{vperp0} \, ,
+\end{align}
+where $\vec{v_*}$ has the magnitude of quantum characteristic velocity pointing in the radial direction $\vec{v_*} = v_{0}\hat{r}$ and $\hat{n}$ is the unit vector along the external static magnetic field $B_0$ in the CASPEr experiment. 
+
+\VG{need discussion here on why v* and vrel are different. if halo is rotating, the field equation has to be modified so that it's dependent on phi, which would give non zero dispersion velocity in perpendicular direction}
+
+% There is a different description here for $v_r$ and $v_{\perp}$ due to the structure of the envelope (overall spatial variation of the field’s amplitude). Since in the radial direction, the envelope decays with radius, its derivative along the radial direction is nonzero and reflects a systematic change. This is not an average that cancels out—instead, it’s a genuine directional derivative that tells us how the amplitude changes as you move outward. That nonzero gradient is what gives the characteristic scale $v_0$ in Eq.\,\ref{eq:v0}. On the other hand, at a fixed radius, since the envelope is isotropic, its value is essentially the same in all tangential directions. When you take the derivative in any perpendicular direction, the contributions from the envelope cancel out (or average to nearly zero) because there’s no systematic variation in those directions. Therefore, the perpendicular gradient is dominated by the phase oscillations (with characteristic velocity $v_{\rm rel}$).
+
+
+
+Note that here, for simplicity, we neglect the effects of perturbations, halo deformation, and do not account for any modes involving angular momentum. In this case, with no time-dependent perturbations (aside from the inherent \(e^{i\omega t}\) factor), the picture described above captures all relevant dynamics. There would be no stochastic component as discussed in the previous section, and the gradient signal in perpendicular directions can potentially reach zero depending on the system's orientation.
+
+
+If, however, the system is in a pure \(|100\rangle\) state with some perturbations or oscillations, random gradients may emerge. These gradients would depend on the specific spectrum of the perturbations, which could be influenced by factors such as the system's formation history and its environment.
+
+In a more complex scenario where the system consists of the \(|100\rangle\) state plus higher modes, the resulting "random" gradients are determined by the occupation of these higher modes. These modes are generally not aligned with the \(|100\rangle\) state, causing the gradients to appear as if they point in random directions. This scenario parallels the galactic centered dark matter halo model, where "random" gradients with no preferred direction emerge if the occupation of modes is governed by processes such as virialization, thermalization, or other similar mechanisms.
+
+
+
+\DB{Vivian claims that $v_*$ is larger than $v_{rel}$. But then Eq.\,(16) is not really correct. Also, I do not think velocity dispersion can be a vector; where would it point? } \DB{Josh, I think unsuspecting readers may be confused here. For one component we talk about dispersion, and for the other, we seem to ignore the internal velocities in the halo. Do you know how to word this clearly and concisely ?}
+\JE{${\bf v}_\star$ is essentially just the gradient of the $\phi$ field, ${\bf v}_\star \equiv  {\bf \nabla} \phi/(m_\phi \phi) = (m_\phi R_\star)^{-1}$, which is why $R_\star$ appears in Eq. (13). In this sense (13) and (14) are symmetric under $v_\star \leftrightarrow v_{\rm rel}$. It also happens to be the typical orbital speed under gravity, defined as $\sqrt{G M_\star/R_\star}$. The interpretation as the velocity dispersion is because it defines the typical kinetic energy in the bound halo as~\cite{banerjee_searching_2020}
+\[
+\frac{|\nabla \phi|^2}{2m_\phi \phi^2} \simeq (2m_\phi R_\star^2)^{-1} \simeq m_\phi v_\star^2/2\,.
+\]
+So I think Vivian's interpretation is basically correct.
+}
+
+Since we have a diverging coherence time and perfectly coherent state, we should always use a single-bin analysis, because the linewidth of the corresponding spectral lineshape would ensemble Dirac function, so it will always be smaller than the frequency bin width of the experiment. And we should also take the coherence time to the limit of infinity in calculating the power scale of the experiment.
+
+\end{comment}
+
+\section{Measurement}
+\label{sec:experiment_data}
+% \YZ{I am not sure to which extend we should describe the experimental setup. The setup has been described and illustrated several times\cite{Zhang2023_FrequencyScanning, Walter2023_FastShimming}, and will be described once more in the CASPEr-thermal paper. Certainly there should be some text explaining how we obtained the data, but I am not sure if we should include, for example, a schematic of the setup. } \DB{It looks like the paragraph below that you wrote and we are editing now should be sufficient. It seems like a schematic or photo of the apparatus may not be necessary.}
+
+The CASPEr-Gradient experiment uses two different superconducting magnets, which produce steady bias magnetic fields up to \SI{.1}{\tesla} (Low-Field magnet) and \SI{14.1}{\tesla} (High-Field magnet), respectively. 
+The bias field is vertical to the ground, so the experiment probes the transverse ALP gradient defined in Eq.~\ref{eq:transverse-gradient}.
+\YZ{add it later}
+% The ALP mass range that can be searched using the CASPEr-Gradient apparatuses depends on the gyromagnetic ratio of the sample in use and on the strength of the tunable bias field, $B_0$.
+The data for the present Earth-halo analysis were obtained with the Low-Field experiment, where a superconducting pickup coil picks up the spin-precession signal from the sample, and the resulting magnetic flux is coupled into a dc superconducting quantum interference device (dc-SQUID).
+More detailed descriptions of the setup can be found in Refs.\,\cite{CASPEr_thermal}. 
+On December 14, 2022, we scanned a frequency range of $\SI{1.348575}{\MHz}\pm\SI{24}{\Hz}$ at a bias field near \SI{32}{\milli\tesla} with a thermally polarized methanol sample. 
+This corresponds to $m_\phi=(\SI{5.577258}{\neV}\pm\SI{99}{\femto\electronvolt})/c^2$. 
+% , up to the much smaller bound-state energy shift. \YZ{we removed this because it is not transparent. }
+
+The scanned frequency range was covered by 8 scan steps.
+At each step, we acquired one hour of data without excitation pulses, giving a resolution bandwidth (RBW) of \SI{0.278}{\milli\hertz}.
+In addition, pulsed-NMR measurements using a single $\pi/2$ pulse or a Carr--Purcell--Meiboom--Gill (CPMG) pulse sequence were performed at each step to characterize the NMR response to excitations. 
+The full-width-at-half-maximum (FWHM, NMR resonance linewidth) optimized down to $\sim\SI{10}{\Hz}$ using shimming~\cite{Walter2023_FastShimming, Zhang2023_FrequencyScanning}, and relaxation time $T_2$ was measured to be $\sim\SI{2}{\s}$. 
+Scan steps are separated by approximately \SI{6}{\Hz}, providing overlapping NMR resonance windows. 
+
+% Along with the Low-Field magnet, SQUIDs, gradiometers (pickup coils) and excitation coils are installed in a liquid helium reservoir providing cryogenic environment for the setup. 
+% %SQUIDs are connected to gradiometers to pick up the spin-precession signal of the sample. 
+% Excitation coils allow to send radio frequency (RF) excitation pulses to conduct 
+% %With the excitation coils, we can conduct 
+% nuclear magnetic resonance (NMR) experiments such as pulsed-NMR measurements with Carr-Purcell-Meiboom-Gill (CPMG) pulse sequences to characterize the properties of the sample and the magnet.
+
+% \kp{This paragraph will be updated after an experimental rescan.} A \SI{1.2}{\mL} liquid methanol sample was thermally-polarized in the \SI{317}{\gauss} bias magnetic field. 
+% We scanned Larmor frequencies from \SI{1.348568}{\MHz} in 8 measurements, with scan step of approximately \SI{5}{\Hz} (approximately the half of the NMR linewidth). The measurements lasted from 12:00 UTC to 23:00 UTC on December 14, 2022. At each value of Larmor frequency, we recorded an hour of scan data sensitive to ALP...
+% Free-decay and Carr--Purcell--Meiboom--Gill measurements bracketed each search acquisition. Lorentzian fits to the free-decay spectra determined the Larmor frequency, linewidth, and signal power; 
+
+
+\section{Data Analysis}
+\label{sec:data_analysis}
+\YZ{there should be equations on the signal power / PSD, either here or in the appendix.}
+Data analysis consists of 4 major processes: frequency spectrum generation and filtering, outlier threshold determinization, NMR characterization, and outlier examination.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{figures/CASPEr-G-data-analysis-pipeline.pdf}
+    \caption{Data-analysis pipeline for the CASPEr-Gradient search. \YZ{do we need this figure? if yes, refer to this figure in the text.} }
+    \label{fig:CASPEr-G-data-analysis-pipeline}
+\end{figure}
+
+% frequency spectrum generation and filtering
+We performed discrete Fourier transformation on the data to generate spectra of power spectral density (PSD). 
+Impedance mismatch in our detection chain, composed of the pickup coil, the SQUID and the lock-in amplifier, can lead to an uneven baseline. \YZ{break it into 2 sentences.}
+We fitted the spectrum baseline by applying a first-order Savitzky-Golay (SG) filter. \YZ{mention window width. }
+The PSD spectrum is then normalized by the baseline and the standard deviation to generate normalized power excess (NPE). 
+Because time-domain data follow normal distribution $\mathcal{N}$, the normalized PSD values are expected to follow a $\chi^2$ distribution with 2 degrees of freedom, or labeled as $\chi^2_2$ distribution. \YZ{polish it. } 
+% \sout{Narrow SG filtering is not performed here due to the nature of the Earth-bound ALP signal. It is too narrow to be distinguished from the narrow-band radio frequency interference.}
+% \sout{We then processed data to search for ALP-gradient signal. }
+Considering the linewidth of the expected axion signal, the axion signal would appear in a single bin. \YZ{revisit bin width. }
+Signals exceeding a certain threshold are regarded as outliers. 
+% outlier threshold determinization
+
+The outlier threshold was determined by the signal power distribution.
+% The number of degrees of freedom corresponds to the 2 channels that our amplifier demodulates the data into. 
+% ), $\chi^2_2$. 
+% For , the normalized power follows a scaled $\chi^2_2$ distribution. 
+% We look for significant signals which are unlikely to be noise but likely to be axion signals. 
+% The significance is evaluated by the probability. 
+The probability of a Gaussian noise exceeding $5\,\sigma(\mathcal{N})$ is \SI{2.87e-7}{}, where $\sigma$ denotes the standard deviation of the distribution. 
+In $\chi^2_2$ distribution, this probability corresponds to $15.06\,\sigma(\chi^2_2)$. 
+In the presence of a signal with an amplitude of $15.06\,\sigma(\chi^2_2)$, the normalized PSD follows a noncentral $\chi^2_2$ distribution. \YZ{plot histogram for internal discussion. }
+A threshold of $7.809\,\sigma(\chi^2_2)$ can capture $15.06\,\sigma(\chi^2_2)$ signals with \SI{95}{\%} C.L. 
+This corresponds to a false-alarm rate of approximately $\SI{4e-4}{}$. 
+Outliers are subjected to further tests to find out if they are likely to originate from ALP interactions or other sources.
+
+If 2 outliers appear in adjacent PSD bins, they can be one axion signal, therefore they are merged to one outlier. 
+% In the outlier validation, outliers were merged. 
+After merging, 1041 outliers were found out of $\sim\SI{720000}{}$ NPE bins searched.
+Based on the false alarm rate, the number of outliers is expected to be around \SI{288}{}.
+The excess of outliers is due to non-white-noise structures such as radio frequency interference (RFI) in the spectra. 
+In the scanning, outliers appearing at consistent frequencies with consistent coupling strengths were considered candidates. \YZ{how consistent? }
+Out of the 1041 outliers, 38 candidates were found after the validation.
+% Note that only one scan was performed over the scan range, so the candidates cannot be cross-checked by multiple scans.
+% The NMR resonance windows were found by the NMR characterizations. 
+Most of the candidates did not appear close to the Larmor frequencies by 5 NMR linewidths; therefore, they are unlikely to be ALP signals. 
+Those candidates that appeared in the NMR resonant windows were found to be aliases of RFI, since similar structures are observed in the spectra at regular intervals.
+% The candidates are listed in Appendix~\ref{app:candidates} for reference.
+
+% An ALP signal should follow the calibrated resonant response as the Larmor frequency changes. 
+
+% Assuming only Gaussian-distributed noise in the time-domain data and in the absence of signal, we expect the PSD values of each spectrum to follow a $\chi^2$ distribution. %with two degrees of freedom (corresponding to the two channels that our amplifier demodulates the time-domain data into), $\chi^2_2$. 
+% We compute the PSD histogram and fit it with $\chi^2$ to determine the threshold beyond which data points are identified as signal candidates.
+% Candidates are subjected to further tests to find out if they are likely to originate from ALP interactions or other sources.
+% The interval for fitting is centered at the Larmor frequency of the scan step, with a width of \SI{120}{\Hz} that includes the excitation region\YZ{define ``interval''. 120 Hz = ? NMR/ALP linewidths? define excitation region. }. 
+% \JW{add a figure showing a full PSD plot? and a pulsed-NMR plot}
+% We place the outlier threshold at the \SI{95}{\percent} confidence interval for a detection of equivalently $5\,\sigma$ in Gaussian distribution and flagged all points above the threshold as outliers.
+
+
+% \new{In our spectra, noise spikes can appear, for example, due to electro-magnetic interference (EMI) in the RF range penetrating the shields or due to acoustic vibrations of the magnets.
+% For these reasons, we expect a certain number of outliers above the threshold and use additional criteria to identify ALP signal candidates.}
+% There were 1000 on-resonance outliers. \JW{define on-resonance in units of Hz or NMR linewidths}
+
+% In order to reject the radio frequency interference, we compared off-resonance candidates that were outside the excitation region to the on-resonance candidates that shares overlapping spectrum with each other. 
+% If the on-resonance candidates were found in the off-resonance region and have a difference in PSD of less than 1$\%$, they are rejected as radio frequency interference since the ALP signal is only sensitive to the spin excitation. 
+% 79 candidates are rejected in this procedure.
+% Using a scan-rescan analysis, xxx candidates were rejected.
+
+
+\VG{possible}
+Our search did not detect any signal induced by the ALP gradient-proton coupling associated with Earth-bound ALP dark matter. 
+%  \(g_{\rm{ap}}\)
+In the absence of detection, 
+the confidence interval 95\% in each measurement is set at the $15.06\,\sigma$ level of the $\chi^2_2$ distribution, corresponding to a \(5\,\sigma\) significance in the Gaussian distribution. 
+The limits were adjusted for spin saturation\YZ{what is this}, normalized by the NMR excitation spectrum in each bin, and possibility of the signal splitting into two frequency bins. 
+as shown in Fig.\,\ref{fig:EH_ALP-ALP_limits}. 
+Over  $\SI{1.348575}{\MHz}\pm\SI{24}{\Hz}$ or $\SI{5.577258}{\neV}/c^2\pm\SI{99}{\femto\eV}$, the constraint on coupling strength \(|g_{ap}|\) is $|g_{\rm{ap}}| < \SI{1e-9}{\GeV^{-1}}$. 
+
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{figures/EH_ALP-ALP_limits.pdf}
+    \caption{ALP gradient-proton coupling excluded at \SI{95}{\%} C.L. by the measurement on December 14, 2022, assuming \YZ{$\SI{4e-9}{M_\oplus}$, which likely underestimated the total mass, for} $\Omega_{a,\,\perp}^{\oplus} = 2 \pi \times \SI{.1}{\mHz} \frac{g_\mathrm{ap}}{\SI{1e-9}{\GeV^{-1}}}$. This measurement's sensitivity to local axion DM is approximately \SI{1e-4}{\GeV^-1} }
+    \label{fig:EH_ALP-ALP_limits}
+\end{figure}
+
+\section{Results}
+\YZ{I suggest we remove the result section, while including the results in data analysis section. }
+
+The search yielded 1041 merged outliers among approximately $7.2\times10^5$ searched bins, compared with about 288 above-threshold bins expected from the noise-only probability before merging. The excess indicates non-white spectral structure. After consistency checks, 38 candidates remained. Most lay outside the NMR resonant windows; those within the windows were consistent with recurring radio-frequency-interference structures. None was established as an ALP signal, although the absence of a rescan limits further verification.
+
+The calibrated noise gives a representative sensitivity $|g_{\rm ap}|\sim\SI{1e-9}{\GeV^{-1}}$ within the NMR resonant bandwidth for the adopted low-lying-mode benchmark: $M_\star=4\times10^{-9}M_\oplus$ and a typical transverse Rabi frequency $\Omega_a/(2\pi)\simeq\SI{0.1}{\milli\hertz}$ at that coupling. This is a conditional sensitivity estimate, not a separate exclusion for each population model. At candidate frequencies the inferred candidate amplitude sets the sensitivity floor. For fixed occupation fractions the signal power scales as $g_{\rm ap}^2M_\star$, so the coupling sensitivity scales as $M_\star^{-1/2}$. The reference total halo mass is a normalization choice and must be distinguished from the mass constrained between satellite orbits.
+
+\section{Conclusions}
+
+\begin{acknowledgments}
+\YZ{I added some text here. Let us check it later on.}
+The authors acknowledge helpful discussions with Jingxi Wang. 
+This work was supported in part by the Cluster of Excellence ``Precision Physics, Fundamental Interactions, and Structure of Matter'' (PRISMA+ EXC 2118/1) funded by the German Research Foundation (DFG) within the German Excellence Strategy (Project ID 39083149) and COST Action COSMIC WISPers CA21106, supported by COST (European Cooperation in Science and Technology), and also by the U.S. National Science Foundation under grant PHYS-2110388. 
+The work of A.O.S. and D.W.S. was supported by the U.S. National Science Foundation CAREER Grant No. PHY-2145162, and by the Gordon and Betty Moore Foundation, Grant DOI 10.37807/gbmf12248. 
+The work of O.M. was supported by the DFG, Project FKZ: SFB 1552/1 465145163.
+
+\end{acknowledgments}
+
+\section*{Author Contributions statement}
+
+\YZ{I propose we have such a section.}
+
+example: 
+
+someone: Conceptualization, Investigation, Visualization, Methodology, Writing - original draft. 
+
+
+\begin{table*}[t]
+\caption{Author contribution roles and definitions.}
+\label{tab:author_contributions_def}
+\begin{ruledtabular}
+\begin{tabular}{p{0.28\textwidth} p{0.68\textwidth}}
+\textbf{Role} & \textbf{Definition} \\ \hline
+Conceptualization &
+Ideas; formulation or evolution of overarching research goals and aims. \\
+
+Data curation &
+Management activities to annotate (produce metadata), scrub data, and maintain research data (including software code, where necessary for interpreting the data itself) for initial use and later re-use. \\
+
+Formal analysis &
+Application of statistical, mathematical, computational, or other formal techniques to analyze or synthesize study data. \\
+
+Funding acquisition &
+Acquisition of the financial support for the project leading to this publication. \\
+
+Investigation &
+Conducting a research and investigation process, specifically performing the experiments or data/evidence collection. \\
+
+Methodology &
+Development or design of methodology; creation of models. \\
+
+Project administration &
+Management and coordination responsibility for the research activity planning and execution. \\
+
+Resources &
+Provision of study materials, reagents, materials, laboratory samples, instrumentation, computing resources, or other analysis tools. \\
+
+Software &
+Programming, software development; designing computer programs; implementation of the computer code and supporting algorithms; testing of existing code components. \\
+
+Supervision &
+Oversight and leadership responsibility for the research activity planning and execution, including mentorship external to the core team. \\
+
+Validation &
+Verification, whether as a part of the activity or separate, of the overall replication or reproducibility of results, experiments, and other research outputs. \\
+
+Visualization &
+Preparation, creation, and/or presentation of the published work, specifically visualization or data presentation. \\
+
+Writing -- original draft &
+Preparation, creation, and/or presentation of the published work, specifically writing the initial draft (including substantive translation). \\
+
+Writing -- review \& editing &
+Preparation, creation, and/or presentation of the published work by members of the original research group, specifically critical review, commentary, or revision, including pre- or post-publication stages. \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+
+\appendix
+
+% \section{Appendix}
+\section{Details in halo formalism}
+
+We will work in a scenario where, somehow, there is already a ULDM halo gravitationally bound to a source object of mass $M$. Consider the action of the free scalar field, that makes up this halo:  \begin{equation}
+    S = \int d^4 x \cdot \sqrt{-g} \cdot \left[ \frac{1}{2} g^{\mu \nu} \partial_\mu \phi \partial_\nu \phi - \frac{1}{2} m^2 \phi^2 \right]
+\end{equation} Where $g= \det g_{\mu \nu}$, and $g_{\mu \nu}$ is the metric tensor, and $m$ is mass of our ULDM field. The metric is:  \begin{equation}
+    d s^2 = (1 + 2 \Phi) dt^2 - (1 - 2 \Phi) d \Vec{x}^2
+\end{equation} Where, $\Phi = - GM/r$, is the gravitational potential of the source, and we neglect the self-gravity of halo. The Klein-Gordon equation for the field is given as: \begin{equation}
+    \frac{1}{\sqrt{-g}} \cdot \partial_\mu \left( \sqrt{-g} \cdot g^{\mu \nu} \cdot \partial_\nu \phi \right) + m^2 \phi = 0
+\end{equation} Now consider the non-relativistic expansion of the scalar field: 
+\begin{equation}
+    \phi(t,\Vec{r}) = \frac{1}{\sqrt{2 m}} \left( \psi e^{- i m t} + \psi^\ast e^{i m t} \right)
+\end{equation} In the limit of $\abs{\ddot{\psi}/\dot{\psi}} , \abs{\dot{\psi}/{\psi}} \ll m$ and $\abs{\dot{\Phi}/\Phi} \ll m$, the Klein-Gordon equation turns into the Schrodinger equation for Hydrogen atom, with a fine structure constant $\alpha = GMm$. \begin{equation}
+    i \partial_t \psi = \left(  - \frac{\nabla^2}{2m} - \frac{\alpha}{r} \right) \psi
+\end{equation}
+We can resort to the second quantization picture to describe in terms of the excitations of the field. First, in order to recover the Schrodinger equation as the Hamilton equation, we write the Hamiltonian as follows:  \begin{equation}
+    H = \int d^3 \Vec{r} \cdot \psi^\dag (\Vec{r}) \left[ - \frac{\nabla^2}{2 m} - \frac{\alpha}{r} \right] \psi (\Vec{r})
+\end{equation} 
+We can now quantize the field in the basis of H-atom wavefunctions $\psi_{nlm} (\Vec{r})$: 
+\begin{equation}
+    \psi(\Vec{r}) = \sum_{n l m} \psi_{n l m} (\Vec{r}) \cdot  \hat{a}_{n l m}  \cdot e^{- i \omega_{n l m} t}
+\end{equation} Which makes the Hamiltonian to be:
+\begin{equation}
+    H = \sum_{n l m} \omega_{n l m} \cdot \hat{a}^\dag_{n l m} \hat{a}_{n l m} \  ; \  \omega_{nlm} = - \frac{m \alpha^2}{2 n^2}
+\end{equation} 
+
+So far, all the description has been fully Quantum. In order to replace the Quantum description with a stochastic description, we follow the formalism developed in \cite{Kim:2021yyo,Kim:2023pkx,Kim:2023pvt} and later solidified concretely in \cite{Cheong:2024ose}. The short summary is to replace all the operators $\hat{a}_{nlm},\hat{a}^\dag_{nlm}$ with random complex numbers drawn from the distribution $P(\alpha_{nlm})$. What should be the form of $P(\alpha_{nlm})$ is an interesting question, we support the choice of a complex gaussian. There are several justifications for the choice of complex gaussian. First, and the most simple or intuitive justification:  part of the field $\psi(\Vec{r})$, contributing to $\ket{nlm}$ state can be written as: 
+\begin{equation}
+    [\psi(\Vec{r})]_{nlm} = \sum_{j=1}^{N_{nlm}} \psi_{nlm}(\Vec{r}) \cdot e^{i \phi_j} \cdot e^{- i \omega_{nlm} t}
+\end{equation} Where we are summing over all the particles $N_{nlm}$ in the bound state $\ket{nlm}$. We assume that, during the halo formation process, particles were added to the system in a stochastic way, such that each particle is bound with some random uniform phase. Rest of the wavefunction will trivially be the same for all particles. Performing the sum over random phases results in 2D random walk, which gives the complex gaussian distribution as quoted in  \cite{Foster:2017hbq}.
+\begin{equation}
+    \sum_{j} e^{i \phi_j}  \to \alpha_{nlm} \in P(\alpha_{nlm}) = \frac{1}{\pi N_{nlm}} \cdot \exp( - \frac{\abs{\alpha_{nlm}}^2}{N_{nlm}}) 
+\end{equation} Alternatively, one can argue the case of maximal entropy configuration \cite{Kim:2021yyo} or the Quantum Central Limit Theorem \cite{Cheong:2024ose} to arrive at the same conclusion.
+
+Within this prescription, we write down the stochastic model for the ULDM field in the bounded halo: 
+\begin{equation}
+    \phi(t,\Vec{r}) = \sum_{n l m} \frac{1}{\sqrt{2m}} \cdot \left[  \alpha_{n l m} \cdot \psi_{n l m} (\Vec{r}) \cdot e^{- i (m + \omega_{n l m}) t} + c.c. \right]
+\end{equation}
+Where, $\alpha_{nlm}$ are the complex random numbers drawn from the distribution:  \begin{equation}
+    P(\alpha_{nlm}) = \frac{1}{\pi \langle N \rangle_{nlm}} \cdot \exp( - \frac{\abs{\alpha_{nlm}}^2}{\langle N \rangle_{nlm}})
+\end{equation} Where, $\langle N \rangle_{nlm}$ is the average number of particles in the state $\ket{nlm}$. Averaging over this distribution, one can proceed to calculate the Auto-correlation:   \begin{equation}
+    \langle \phi(t,\Vec{r}) \phi(t^{\prime},\Vec{r})\rangle = \Gamma(\tau) = \sum_{s} \frac{\abs{\psi_s(\Vec{r})}^2 }{m} \cdot \langle N \rangle_s \cdot \cos((m + \omega_{s})) \tau)
+\end{equation} Where we introduced the shorthand notation: $\ket{s}=\ket{nlm}$ and $\tau = t - t^\prime$. Let's calculate the coherence time, according to the prescription defined in \cite{Cheong:2024ose}:  \begin{equation}
+    \tau_c = 2 \cdot \int_{0}^{\infty} d \tau \cdot \left[ \frac{\Gamma(\tau)}{\Gamma(0)} \right]^2  \label{eq:CohTimeDef}
+\end{equation}
+
+For simplicity, first, let's consider the system where only the $\ket{100}$ state is populated. The field solution takes the form:  \begin{equation}
+    \phi(\vec{r},t) = \frac{\sqrt{2}}{m} \cdot \abs{\alpha_{100}}  \sqrt{\frac{m}{ \pi R^3_\ast}} \cdot e^{ - r/R_\ast}\cdot \cos( \left( 1 - \frac{\alpha^2}{2} \right) m t + \varphi) 
+\end{equation} Where, $R_\ast = (m \alpha )^{-1}$ is the Bohr radius, $\varphi$ is a random uniform phase, and $\abs{\alpha_{100}}$ is a positive real random number drawn from the Rayleigh distribution. Now, if we consider the average value $\langle \abs{\alpha_{100}}^2 \rangle = N_{100}$, and define the density of the halo at the center of atom as: $\rho_{100} =  m \cdot N_{100} \cdot \abs{\psi_{100}(0)}^2$, then, we can draw connection to the regular form of a ULDM scalar field $\phi \sim \frac{\sqrt{2 \rho}}{m} \cos(mt)$ by observing,  \begin{equation}
+    \rho \to \rho_{100}
+\end{equation} \begin{equation}
+    \phi(\vec{r},t) = \frac{\sqrt{2 \rho_{100}}}{m} \cdot e^{ - r/R_\ast}\cdot \cos( \left( 1 - \frac{\alpha^2}{2} \right) m t + \varphi)
+\end{equation}
+Crucially, for the case of a pure $\ket{100}$ halo, once the $\abs{\alpha_{100}}$ number is drawn, it contributes directly to the total observable density of the halo. Thus, seemingly, the stochastic nature will only be reminiscent in the phase. However the stochastic phase is irrelevant to observations over long time, and thus, the system with the pure $\ket{100}$ halo state, will be highly coherent. Let us see it explicitly. \\
+
+The auto-correlation in this case will be:  \begin{equation}
+    \Gamma(\tau) = \frac{\abs{\psi_{100}(\Vec{r})}^2}{m} \cdot \langle N \rangle_{100} \cdot \cos( (m + \omega_{100}) \tau) 
+\end{equation} We can see that the Auto-correlation is a perfect periodic signal. Thus,  \begin{equation}
+    2 \cdot \int_{0}^{\infty} d \tau \cdot \left[ \frac{\Gamma(\tau)}{\Gamma(0)} \right]^2  \sim \int_{0}^{\infty} dx \cdot \cos^2(x) \to \infty
+\end{equation} We see that we get a diverging coherence time, as we expect for a perfectly periodic system. To be more careful, one can argue that the integral over infinite time doesn't make sense. So, to be more precise, we integrate over the total measurement time $T$, thus: \begin{equation}
+    \tau_c =  \int_{-T}^{T} d \tau \cdot \left[ \frac{\Gamma(\tau)}{\Gamma(0)} \right]^2 = \int_{-T}^{T} d \tau \cdot \cos^2((m+\omega_{100}) \tau)
+\end{equation}  \begin{equation}
+    \implies \frac{\tau_c}{T} = 1 + \frac{\sin(2 (m+\omega_{100}) T)}{2 (m + \omega_{100}) T } \gtrsim 1
+\end{equation} Therefore, we see that the `coherence fraction' $\sim \tau_c/T$, is always maintained above the unity for the duration of the measurement $T$. This concludes our claim for the highly coherent nature of a solely populated ground state of the gravitational atom. \\
+
+Now, consider the generic case of a halo filled upto $n$ states:  \begin{equation}
+    \Gamma(\tau) = \sum_{s} \frac{\abs{\psi_s(\Vec{r})}^2 }{m} \cdot \langle N \rangle_s \cdot \cos((m + \omega_{s})) \tau)
+\end{equation}
+Before we analyse the coherence time for this case, let's observe how the ideal power spectrum would look like: \begin{equation}
+    P(\omega) = \int_{-\infty}^{\infty} d \tau \cdot e^{i \omega \tau} \cdot \Gamma(\tau)
+\end{equation}  \begin{equation}
+    P(\omega) = \sum_{s} \frac{ \pi }{m} \cdot \abs{\psi_s(\Vec{r})}^2 \cdot \langle N \rangle_s  \cdot \delta( \omega - (m + \omega_s)) + (\omega \to - \omega)
+\end{equation} This tells us that, ideally we would have delta functions at energies $\left( m - \frac{\omega_{100}}{n^2} \right)$. As the density of states increases with higher $n$, we expect the spectrum to mix into the smooth power spectrum corresponding to the continuum states. The heights of these spikes will be proportional to the population distribution among the states.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=0.75]{Solar_Halo_Bound_States_PSD_Schematic_Plot.pdf}
+     \caption{Schematic plot of the Power spectrum corresponding to the Solar halo states.}
+    \label{fig:Solar_Halo_Bound_States_PSD_Schematic_Plot}
+\end{figure} 
+
+Based on this formalism, let us consider the coherence time for a free non-relativistic Quantum gas. We do this in the hopes of drawing connection to the case of gravitational atom and its coherence properties. \\
+
+Now, consider the gas to be quantized in a 3D box of size $L$, such that our Quantum numbers are $\vec{n} = (n_1, n_2, n_3)$. The wavevector will just be $\vec{k} = \frac{2 \pi}{L} \vec{n}$, and therefore, the Energy of the modes will just be $E \propto \abs{\vec{n}}^2$. Now, first, we need to evaluate the Auto-correlation. Based on the above formalism, if we just assume the population distribution to be Boltzmann distributed, i.e. $\propto \exp( - \beta \cdot E) $, we can write: \begin{equation}
+    \Gamma(\tau) = \sum_{\vec{n}} \frac{1}{m L^3} \cdot e^{-\beta \cdot E} \cdot \cos((m+E) \tau)
+\end{equation} Where $\beta = \frac{1}{k_B T}$. For a large enough box, we can assume the states to be dense enough to convert the discrete sum into an integral over the energy: \begin{equation}
+    \sum_{\vec{n}} \to \int d^3 \vec{n} \to \int dE \cdot g(E)
+\end{equation} Where $g(E)$ will be our density of states.  This will lead to: \begin{equation}
+    \Gamma(\tau) \propto \int_{0}^{\infty} dE \cdot g(E) \cdot e^{-\beta \cdot E} \cdot \cos((m+E) \tau)
+\end{equation} For the case of free non-relativistic Quantum gas, one can trivially check that: $g(E) \propto \sqrt{E}$. Using this, one can evaluate the integral to arrive at the Auto-correlation function. Consequently, one can evaluate the coherence time according to the exact definition in equation (\ref{eq:CohTimeDef}). All the integrals involved are trivially doable, combined with the use of Mathematica and complex analysis. After enough algebra, one can arrive at the exact result that the coherence time for this system is given as: \begin{equation}
+    \tau_c = \beta = \frac{1}{k_B T}
+\end{equation}
+
+\section{Overdensity of Earth-Bound ALP Halo}
+\label{app:Overdensity}
+\(1s\) state: This configuration has a spherically symmetric density distribution
+\begin{equation}
+\rho_{*,1s}(r) = \frac{M_*}{4\pi}|R_{10}(r)|^2\,.
+\label{eq:benchmark-1s-density}
+\end{equation}
+
+\(2p,m\) state: Using
+$\sum_{m=-1}^{1}|Y_1^m|^2=3/(4\pi)$, the mean mass
+density becomes
+\begin{equation}
+\rho_{\star,2p}(r)
+=
+\frac{M_\star}{3}
+\sum_{m=-1}^{1}|\psi_{21m}(\mathbf r)|^2
+=
+\frac{M_\star}{4\pi}|R_{21}(r)|^2.
+\label{eq:benchmark-2p-density}
+\end{equation}
+
+Incoherently averaged first few states: The mean density is
+\begin{equation}
+\rho_{\star,\mathcal S}(r)
+=
+\frac{M_\star}{4\pi K}
+\sum_{(n,\ell)\in\mathcal L}
+(2\ell+1)|R_{n\ell}(r)|^2,
+\label{eq:benchmark-equal-density}
+\end{equation}
+where $\mathcal L$ is the set of selected multiplets and
+$K=\sum_{(n,\ell)\in\mathcal L}(2\ell+1)$.
+The mean-square transverse gradient follows from
+Eq.~\ref{eq:benchmark-gradient-power}.
+Equal occupation does not imply equal contributions
+to the signal, since the mode gradients and the
+detector response differ between states.
+
+
+\section{Expected signal}
+Our magnetometer responds to the gradient of the axionlike-particle (ALP) field, $\bm{\nabla} a$, which can be treated as a pseudo-magnetic field. 
+In particular, the CASPEr-gradient apparatus is sensitive to $\bm{\nabla} a_{\perp}$, the component perpendicular to the direction of the bias field $\vec{B_0}$.
+In this section, we derive the expectation value for the power $P_{\perp}(g,\,\rho_{DM})$ deposited in the detector due to an interaction of the sample spins with $\bm{\nabla} a_{\perp}$, as a function of ALP-spin coupling $g$ and DM density $\rho_{DM}$.
+From the power, the (time-averaged) signal power spectral density (PSD) can be computed as 
+\begin{equation}
+    |S_{\perp}(\nu,\,\nu_a)|^2 = 
+    %P_{\perp} \lambda_{\perp}(\nu,\,\nu_a)
+    \frac{P_{\perp}}{\Delta\nu}
+    \,,\label{eq:Sperp}
+\end{equation}
+as a function of frequency $\nu$ and ALP Compton frequency $\nu_a$, with the normalized averaged spectral lineshape, $\lambda_{\perp}(\nu,\,\nu_a)$.
+In our case, NMR broadening ($\sim10$~Hz) is orders of magnitude larger than the ALP linewidth, so in general the signal follows the lineshape of $\bm{\nabla} a_\perp$ as dervied in section\,\ref{sec:lineshape}. 
+With the single bin analysis employed in this work we expect the PSD amplitude of a bin containing the ALP signal to be $P_{\perp}\Delta\nu$, where $\Delta\nu$ is the bin width in Hz. \JW{double check if this is accurate}
+
+The interaction of the ALP gradient with polarized nuclear spins in the bias field $\vec{B_0}$ is best compared to weak-drive continuous-wave NMR.
+As an oscillating pseudo-magnetic field, $\bm{\nabla} a_\perp$ exerts an oscillating torque on the nuclear spins, slightly tipping the sample magnetization by a (small) angle from its equilibrium orientation.
+The root-mean-square (rms) tipping angle can be approximated with the drive Rabi frequency $\Omega_a$, the transverse spin relaxation time $T_2$, and the ALP coherence time $\tau_a$\,\cite{Zhang2023_FrequencyScanning}:
+\begin{equation}\label{eq:tip_angle}
+    \sqrt{\langle \xi^2\rangle} \approx \Omega_a T_2 
+    \sqrt{\frac{\tau_a}{\tau_a + T_2}} = \left\{
+    \begin{array}{cl}
+    \Omega_a \sqrt{\tau_a T_2}\,,
+    &  \tau_a \ll T_2 \\
+    & \\
+    \Omega_a T_2\,,
+    &  T_2 \ll \tau_a
+    \end{array} \right.
+    \,.
+\end{equation}
+A steady-state transverse spin magnetization $M_a$ develops under the action of this driving field:
+\begin{equation}\label{eq:m_a}
+    M_a(t) = u M_0 \sqrt{\langle \xi^2\rangle} \cos{(\omega_a~t)}\,.
+\end{equation}
+Here, $M_0$ denotes the equilibrium magnetization of the sample.
+For our apparatus, at a bias field of $B_0=\SI{0.0317}{\tesla}$ we find an equilibrium magnetization of $M_0\approx \SI{1.86e-10}{\tesla}/\mu_0$.
+From a measurement of the decay rate of spin echoes before the DM search run, the transverse relaxation time is extracted as $T_2 = \SI{0.72(5)}{\s}$.
+In the spectral factor $u$, we consider the fraction of spins on-resonance with the ALP-field gradient. 
+Considering the linewidth of NMR ($\Delta\nu_\mathrm{NMR}/\nu\approx\SI{10}{\ppm}$) and the ALP-field gradient ($\Delta\nu_a/\nu\approx\SI{1}{\ppm}$), we can roughly estimate the spectral factor to be $u\approx\SI{10}{\%}$. 
+
+As an implication of the stochastic nature of the ALP field, the Rabi frequency is not constant; therefore we use its rms value\,\cite{Centers2021Stochastic}:
+\begin{equation}\label{eq:ALP_Rabi}
+    \Omega_a \approx \frac{1}{2} \frac{c}{\hbar} g_\mathrm{ap} a_0 m_a v_{lab} 
+    = \frac{1}{2} g \sqrt{2\hbar c\rho_{DM}} v_{lab}
+    %\gamma B_a
+    \,,
+\end{equation}
+with the rms ALP-field amplitude $a_0$, ALP mass $m_a$ as in Eq.\,\ref{eq:m_a}, 
+%and ALP velocity $v_{\perp}= v_a \sin{\alpha}$ perpendicular to $\mathbf{B}_0$, where $\alpha$ is the angle between the ALP velocity, $\mathbf{v}_a$, and $\mathbf{B}_0$ 
+and the laboratory velocity relative to the Earth halo, $v_{lab}$, that is defined in the same direction as the Earth self-rotation.
+%(refer to Fig.\,\ref{fig:coordinate_virialized}).
+%(refer to Fig.\,1 of Ref.\,\cite{gramolin_spectral_2022}). 
+\JW{$v_{\perp}$ is for the virialized halo case, I'm not certain which velocity needs to go here in this case, but just replacing it with the correct one should be fine. EDIT: $v_{\perp}$ is the same as $v_a$ or $v_{\rm lab}$ for the earth-bound case, since we are only interested in the relative earth velocity to the earth halo}
+
+The voltage reading of the SQUID resulting from such a transverse magnetization,
+\begin{equation}
+    V_a(t)=\beta \mu_0 M_a\,,
+\end{equation}
+can be obtained using the characteristic detector transfer coefficient $\beta=V/(\mu_0 M)$, where $\mu_0$ denotes the vacuum magnetic permeability. 
+We computed the SQUID transfer coefficient from pulsed-NMR measurements at all scan steps and found an average value of $\beta\approx 4\times 10^6\,\mathrm{V/T}$.
+
+Finally, we arrive at a time-averaged signal power of:
+\begin{equation}\label{eq:ALP_power}
+    P_{\perp} = \langle V_a^2 \rangle = \frac{1}{2} (\beta \mu_0 u M_0 \Omega_{a} T_2)^2 \frac{\tau_a}{\tau_a+T_2}\,.
+\end{equation}
+
+
+\section{Detection efficiency of the analysis}
+
+\subsection{Monte-Carlo simulation}
+
+\subsection{Multi-bin and single-bin analysis}
+\begin{figure}[h]
+    % \centering
+    \includegraphics[width=\linewidth]{figures/Mutil_Single_bin.png}
+     \caption{The illustration of the signal induced by ALP in the PSD when $T_\mathrm{meas}\gg\tau_a$ (multi-bin) or $T_\mathrm{meas}\ll\tau_a$ (single bin). }
+    \label{fig:Mutil_Single_bin}
+\end{figure} 
+
+\section{Chi-sq threshold}
+
+\begin{figure}[h]
+    % \centering
+    \includegraphics[width=\linewidth]{figures/chisq-central-non_central-distributions.pdf}
+     \caption{Distribution of the NPE under the null hypothesis (white noise) and alternative hypothesis (noise + axion signal).}
+    \label{fig:chisq-central-non_central-distributions}
+\end{figure} 
+
+
+% \printbibliography
+
+
+
+\bibliography{References}% Produces the bibliography via BibTeX.
+
+\end{document}
